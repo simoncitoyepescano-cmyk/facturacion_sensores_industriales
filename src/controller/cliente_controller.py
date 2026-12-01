@@ -1,5 +1,5 @@
 import psycopg2
-import SecretConfig
+import SecretConfig 
 from src.model.logica_sensores import Cliente
 
 class ClienteController:
