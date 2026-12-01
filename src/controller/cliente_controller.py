@@ -1,6 +1,5 @@
-
 import psycopg2
-import secret_config
+import SecretConfig
 from src.model.logica_sensores import Cliente
 
 class ClienteController:
@@ -8,11 +7,11 @@ class ClienteController:
     @staticmethod
     def obtener_conexion():
         return psycopg2.connect(
-            database=secret_config.database,
-            user=secret_config.user,
-            password=secret_config.password,
-            host=secret_config.host,
-            port=secret_config.port,
+            database=SecretConfig.database,
+            user=SecretConfig.user,
+            password=SecretConfig.password,
+            host=SecretConfig.host,
+            port=SecretConfig.port,
             sslmode="require"
         )
 

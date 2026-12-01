@@ -1,5 +1,5 @@
+import psycopg2
 from flask import Blueprint, render_template, request
-
 from src.model import logica_sensores
 from src.controller.cliente_controller import ClienteController
 
@@ -10,7 +10,6 @@ blueprint = Blueprint( "vista_clientes", __name__, "templates" )
 @blueprint.route('/')
 def inicio():
     return render_template("crear_cliente.html")
-
 
 
 # Recibir los datos y guardar el cliente
@@ -71,7 +70,7 @@ def buscar_cliente():
 def crear_tablas():
 
     try:
-        clienteController.crear_tabla()
+        ClienteController.crear_tabla()
 
         mensaje = "Tabla de clientes creada exitosamente."
 
