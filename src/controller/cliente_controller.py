@@ -1,5 +1,5 @@
 import psycopg2
-import SecretConfig 
+import SecretConfig
 from src.model.logica_sensores import Cliente
 
 class ClienteController:
@@ -12,8 +12,8 @@ class ClienteController:
             password=SecretConfig.password,
             host=SecretConfig.host,
             port=SecretConfig.port,
-            sslmode="require"
-        )
+            sslmode="require")
+        
 
     @staticmethod
     def crear_tabla():
