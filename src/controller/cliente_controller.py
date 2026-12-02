@@ -166,33 +166,34 @@ class ClienteController:
                 cursor.close()
             if conexion:
                 conexion.close()
-@staticmethod
-def eliminar_cliente(nit: str):
-    conexion = None
-    cursor = None
 
-    try:
-        conexion = ClienteController.obtener_conexion()
-        cursor = conexion.cursor()
+    @staticmethod
+    def eliminar_cliente(nit: str):
+        conexion = None
+        cursor = None
 
-        cursor.execute(
-            "DELETE FROM clientes WHERE nit = %s",
-            (nit,)
-        )
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
 
-        eliminado = cursor.rowcount > 0
+            cursor.execute(
+                "DELETE FROM clientes WHERE nit = %s",
+                (nit,)
+            )
 
-        conexion.commit()
+            eliminado = cursor.rowcount > 0
 
-        return eliminado
+            conexion.commit()
 
-    except Exception as error:
-        if conexion:
-            conexion.rollback()
-        raise error
+            return eliminado
 
-    finally:
-        if cursor:
-            cursor.close()
-        if conexion:
-            conexion.close()
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+            raise error
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
