@@ -34,7 +34,7 @@ class Cliente:
       mostrando su nombre, la cantidad de sensores activos, el precio de cada
       sensor y el valor total que debe pagar.
       """
-      calcular_factura = self.calcular_valor_factura(self.numero_servicios,self.precio_sensor)
+      calcular_factura = calcular_valor_factura(self.numero_servicios,self.precio_sensor)
       return f"Cliente: {self.nit} - {self.nombre_cliente} \nSensores activos: {self.numero_servicios} \nPrecio de cada sensor: {self.precio_sensor} \n---------------------------- \nValor a pagar: {calcular_factura}"
 
 class ServiciosInvalidos(Exception):

@@ -22,7 +22,7 @@ opcion_calcular = int(input("Ingrese la opción a realizar: "))
 print("--------------------------------------------")
 
 cliente_actual = logica_sensores.Cliente(nit,nombre_cliente,numero_servicios,precio_sensor)
-calcular_factura = cliente_actual.calcular_valor_factura(numero_servicios,precio_sensor)
+calcular_factura = logica_sensores.calcular_valor_factura(numero_servicios,precio_sensor)
                                           
 while opcion_calcular != 3:
     if opcion_calcular == 1:
@@ -40,7 +40,7 @@ while opcion_calcular != 3:
         print(f"Valor IVA aplicado: {valor_iva_aplicado}$")
         valor_total = valor_antes_iva + valor_iva_aplicado
         print(f"Valor total a pagar: {valor_total}$")
-        print(cliente_actual.detalles_compra())
+        print(f"{cliente_actual.detalles_compra()}")
         print("--------------------------------------------")
         print("\n")
 
