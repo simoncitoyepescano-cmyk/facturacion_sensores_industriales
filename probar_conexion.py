@@ -1,15 +1,14 @@
-from src.controller import FacturasController
-
+from src.controller.cliente_controller import ClienteController
 try:
     # 1. Probar la conexión
-    conexion = FacturasController.obtener_conexion()
+    conexion = ClienteController.obtener_conexion()
     conexion.close()
     print("Conexión exitosa a PostgreSQL")
 
     # 2. Crear la tabla si no existe
-    FacturasController.crear_tabla()
+    ClienteController.crear_tabla()
 
-    FacturasController.eliminar_tabla("FAC-001")
+    ClienteController.eliminar_tabla("FAC-001")
 
 except Exception as error:
     print("Error durante la prueba:", error)
