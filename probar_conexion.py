@@ -8,7 +8,7 @@ try:
     # 2. Crear la tabla si no existe
     ClienteController.crear_tabla()
 
-    ClienteController.eliminar_tabla("FAC-001")
+    ClienteController.eliminar_tabla()
 
 except Exception as error:
     print("Error durante la prueba:", error)
