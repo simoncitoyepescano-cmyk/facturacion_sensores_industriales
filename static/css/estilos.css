@@ -1,7 +1,43 @@
 
-/* ==========================================
-   CONFIGURACIÓN GENERAL
-========================================== */
+/* =========================================================
+   ARSA | SISTEMA DE FACTURACIÓN
+   IDENTIDAD VISUAL CORPORATIVA
+========================================================= */
+
+/* 1. VARIABLES */
+
+:root {
+    --arsa-red: #b51222;
+    --arsa-red-dark: #850d19;
+    --arsa-red-light: #e32636;
+    --arsa-red-soft: #fff0f1;
+
+    --arsa-black: #171719;
+    --arsa-graphite: #222326;
+    --arsa-dark: #292a2e;
+
+    --arsa-white: #ffffff;
+    --arsa-background: #f3f4f6;
+    --arsa-surface: #ffffff;
+
+    --arsa-text: #242529;
+    --arsa-muted: #777b84;
+
+    --arsa-border: #e6e7eb;
+
+    --arsa-success: #16834b;
+    --arsa-success-bg: #eaf8ef;
+
+    --arsa-danger: #b42332;
+    --arsa-danger-bg: #fff0f1;
+
+    --arsa-shadow: 0 8px 30px rgba(25, 25, 30, 0.055);
+    --arsa-shadow-hover: 0 14px 38px rgba(25, 25, 30, 0.10);
+
+    --arsa-radius: 15px;
+}
+
+/* 2. CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -10,241 +46,407 @@
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #f4f7fc;
-    color: #1e293b;
+    background: var(--arsa-background);
+    color: var(--arsa-text);
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
     text-decoration: none;
+    color: inherit;
 }
 
+button,
+input {
+    font-family: inherit;
+}
 
-/* ==========================================
-   ESTRUCTURA PRINCIPAL
-========================================== */
+/* 3. ESTRUCTURA PRINCIPAL */
 
 .layout {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
-
-/* ==========================================
-   BARRA LATERAL
-========================================== */
-
-.sidebar {
-    width: 255px;
-    background: #111c35;
-    color: white;
-    padding: 30px 18px;
+.main {
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
 }
 
+/* 4. BARRA LATERAL */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    flex: 0 0 270px;
+
+    background: linear-gradient(
+        165deg,
+        #202124 0%,
+        #171719 55%,
+        #101012 100%
+    );
+
+    color: white;
+    padding: 30px 19px 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+
+    background: linear-gradient(
+        180deg,
+        #ed2939,
+        #970c19,
+        transparent
+    );
+}
+
+/* 5. MARCA Y LOGO */
+
 .brand {
-    padding: 0 12px 35px;
-    border-bottom: 1px solid #293651;
+    width: 100%;
+    padding: 5px 12px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    position: relative;
+    text-align: center;
+}
+
+/* LOGO ARSA: tamaño controlado para evitar desbordamientos */
+
+.brand-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 112px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto 17px;
 }
 
 .brand h2 {
     font-size: 21px;
-    letter-spacing: 0.3px;
-    font-weight: 700;
+    letter-spacing: 1.3px;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
 
 .brand span {
     display: block;
-    color: #8fa4c7;
-    font-size: 12px;
-    margin-top: 7px;
+    color: #a9a9b1;
+    font-size: 11px;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
 }
 
 .menu-title {
-    color: #7183a5;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    padding: 30px 12px 12px;
+    color: #888991;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    padding: 30px 12px 13px;
 }
 
-/* ENLACES DEL MENÚ */
+/* 6. OPCIONES DEL MENÚ */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
 
 .menu a {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 13px;
-    color: #c5d0e3;
-    font-size: 14px;
-    border-radius: 9px;
-    margin-bottom: 7px;
-    transition: all 0.25s ease;
-    min-height: 46px;
-}
+    gap: 13px;
 
-/* ICONOS DEL MENÚ */
+    padding: 14px 13px;
+
+    color: #c4c4ca;
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 10px;
+    margin-bottom: 2px;
+    min-height: 47px;
+
+    position: relative;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
 
 .menu-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 23px;
-    min-width: 23px;
-    height: 23px;
+
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+
     font-size: 17px;
     line-height: 1;
     text-align: center;
+
+    filter: grayscale(0.15);
+    transition: transform 0.25s ease;
 }
 
-/* PESTAÑA ACTIVA Y EFECTO HOVER */
-
-.menu a:hover,
-.menu a.active {
-    background: #2563eb;
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.075);
     color: white;
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
+
+.menu a:hover .menu-icon {
+    transform: scale(1.12);
+}
+
+.menu a.active {
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #b51222,
+        #8e101c
+    );
+
+    box-shadow: 0 5px 16px rgba(181, 18, 34, 0.25);
+}
+
+.menu a.active::before {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background: #ff5360;
+    border-radius: 0 5px 5px 0;
+}
+
+.menu a.active .menu-icon {
+    transform: scale(1.08);
+}
+
+/* 7. PIE DE LA BARRA LATERAL */
 
 .sidebar-bottom {
     margin-top: auto;
     padding: 20px 12px 0;
-    border-top: 1px solid #293651;
-    color: #8293b2;
-    font-size: 12px;
-    line-height: 1.7;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    color: #92929b;
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
 }
 
+/* 8. BARRA SUPERIOR */
 
-/* ==========================================
-   ÁREA DE CONTENIDO
-========================================== */
+.topbar {
+    min-height: 78px;
+    background: rgba(255, 255, 255, 0.94);
 
-.main {
+    border-bottom: 1px solid var(--arsa-border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 45px;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    backdrop-filter: blur(12px);
+}
+
+.topbar p {
+    color: #777b84;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.user {
+    background: linear-gradient(135deg, #c8172b, #850d19);
+    color: white;
+
+    width: 41px;
+    height: 41px;
+
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: 800;
+    font-size: 15px;
+
+    box-shadow: 0 4px 12px rgba(181, 18, 34, 0.20);
+}
+
+/* 9. CONTENIDO PRINCIPAL */
+
+.container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 43px 45px;
     flex: 1;
     min-width: 0;
 }
 
-.topbar {
-    min-height: 78px;
-    background: white;
-    border-bottom: 1px solid #e8edf5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 45px;
-}
-
-.topbar p {
-    color: #64748b;
-    font-size: 13px;
-}
-
-.user {
-    background: #eaf1ff;
-    color: #1d4ed8;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: 700;
-}
-
-
-/* ==========================================
-   CONTENIDO
-========================================== */
-
-.container {
-    max-width: 1200px;
-    margin: 42px auto;
-    padding: 0 45px;
-}
-
 .header {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
+    position: relative;
 }
 
 .header h1 {
-    color: #14213d;
-    font-size: 29px;
-    margin-bottom: 9px;
-    font-weight: 700;
+    color: var(--arsa-black);
+    font-size: 30px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
 }
 
 .header p {
-    color: #718096;
+    color: var(--arsa-muted);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
+    max-width: 750px;
 }
 
+.header h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 13px;
+    border-radius: 5px;
 
-/* ==========================================
-   TARJETAS INFORMATIVAS
-========================================== */
+    background: linear-gradient(
+        90deg,
+        var(--arsa-red),
+        #ed5360
+    );
+}
+
+/* 10. TARJETAS INFORMATIVAS */
 
 .info-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
     margin-bottom: 30px;
 }
 
 .info-card {
-    background: white;
-    border: 1px solid #e8edf5;
-    padding: 24px;
-    border-radius: 13px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
-    transition: all 0.25s ease;
+    background: var(--arsa-white);
+    border: 1px solid var(--arsa-border);
+    padding: 26px;
+    border-radius: var(--arsa-radius);
+    box-shadow: var(--arsa-shadow);
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--arsa-red),
+        #e94a58
+    );
 }
 
 .info-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    transform: translateY(-5px);
+    box-shadow: var(--arsa-shadow-hover);
+    border-color: #edc4c8;
 }
 
 .info-card p {
-    color: #718096;
+    color: var(--arsa-muted);
     font-size: 13px;
-    margin-bottom: 9px;
+    margin-bottom: 11px;
+    font-weight: 500;
 }
 
 .info-card h3 {
-    color: #172554;
-    font-size: 20px;
+    color: var(--arsa-black);
+    font-size: 23px;
+    font-weight: 800;
 }
 
-
-/* ==========================================
-   FORMULARIOS Y TARJETAS
-========================================== */
+/* 11. TARJETAS Y FORMULARIOS */
 
 .card {
-    background: white;
-    padding: 35px;
-    border-radius: 14px;
-    border: 1px solid #e8edf5;
-    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.04);
-    max-width: 850px;
+    width: 100%;
+    background: var(--arsa-white);
+    padding: 36px;
+    border-radius: 17px;
+    border: 1px solid var(--arsa-border);
+    box-shadow: var(--arsa-shadow);
+    max-width: 900px;
+    position: relative;
 }
 
 .card h2 {
-    color: #172554;
-    font-size: 19px;
-    margin-bottom: 8px;
+    color: var(--arsa-black);
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 9px;
+    letter-spacing: -0.3px;
 }
 
 .card-description {
-    color: #8793a5;
+    color: var(--arsa-muted);
     font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 28px;
+    line-height: 1.7;
+    margin-bottom: 30px;
 }
 
 .form-grid {
@@ -254,237 +456,309 @@ a {
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 label {
     display: block;
     font-size: 13px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 9px;
+    font-weight: 700;
+    color: #34353a;
+    margin-bottom: 10px;
 }
 
 input {
     width: 100%;
-    padding: 14px 15px;
-    border: 1px solid #dce3ed;
-    border-radius: 8px;
+    padding: 15px 16px;
+
+    border: 1px solid #dedfe4;
+    border-radius: 10px;
+
     font-size: 14px;
-    background: #fbfcfe;
-    color: #1e293b;
+    background: #fafafb;
+    color: var(--arsa-text);
     outline: none;
-    transition: all 0.25s ease;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+input:hover {
+    border-color: #c6c7cd;
+    background: white;
 }
 
 input:focus {
     background: white;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
+    border-color: var(--arsa-red);
+    box-shadow: 0 0 0 4px rgba(181, 18, 34, 0.09);
 }
 
 input::placeholder {
-    color: #a0aabc;
+    color: #a3a5ad;
+    font-size: 13px;
 }
 
-
-/* ==========================================
-   BOTONES
-========================================== */
+/* 12. BOTONES */
 
 button {
-    background: #2563eb;
+    background: linear-gradient(115deg, #bd1527, #920e1c);
     color: white;
+
     border: none;
-    border-radius: 8px;
-    padding: 14px 24px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: 10px;
+
+    padding: 15px 27px;
+
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+
     cursor: pointer;
-    transition: all 0.25s ease;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+
+    box-shadow: 0 5px 14px rgba(181, 18, 34, 0.18);
 }
 
 button:hover {
-    background: #1d4ed8;
+    filter: brightness(1.12);
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 9px 22px rgba(181, 18, 34, 0.27);
 }
 
 button:active {
     transform: translateY(0);
+    box-shadow: none;
 }
 
 button:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.3);
-    outline-offset: 3px;
+    outline: 3px solid rgba(181, 18, 34, 0.25);
+    outline-offset: 4px;
 }
 
-
-/* ==========================================
-   RESULTADOS
-========================================== */
+/* 13. RESULTADOS */
 
 .resultado {
     margin-top: 28px;
-    padding: 25px;
-    background: #f8faff;
-    border: 1px solid #dce7fa;
-    border-radius: 11px;
+    padding: 27px;
+
+    background: #fafafa;
+    border: 1px solid var(--arsa-border);
+    border-left: 4px solid var(--arsa-red);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.025);
 }
 
 .resultado h2 {
     margin-bottom: 20px;
-    color: #1e40af;
+    color: var(--arsa-red-dark);
+    font-size: 18px;
+    font-weight: 800;
 }
 
 .resultado p {
-    padding: 11px 0;
-    border-bottom: 1px solid #e8edf5;
+    padding: 13px 0;
+    border-bottom: 1px solid #ececf0;
     font-size: 14px;
-    color: #475569;
-    line-height: 1.6;
+    color: #51535a;
+    line-height: 1.7;
 }
 
 .resultado p:last-child {
     border-bottom: none;
 }
 
-
-/* ==========================================
-   MENSAJES DE ÉXITO Y ERROR
-========================================== */
+/* 14. MENSAJES */
 
 .admin-feedback {
     margin-top: 25px;
-    padding: 18px 22px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.5;
+    padding: 19px 22px;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.6;
     text-align: center;
+
     border: 1px solid;
 }
 
 .admin-feedback-success {
-    background-color: #e8f7ed;
-    color: #176b35;
-    border-color: #91d5a5;
+    background: var(--arsa-success-bg);
+    color: var(--arsa-success);
+    border-color: #b9e6ca;
 }
 
 .admin-feedback-error {
-    background-color: #fdecec;
-    color: #a12626;
-    border-color: #efaaaa;
+    background: var(--arsa-danger-bg);
+    color: var(--arsa-danger);
+    border-color: #f0c0c5;
 }
 
-
-/* ==========================================
-   RESULTADOS DESTACADOS
-========================================== */
+/* 15. RESULTADOS DESTACADOS */
 
 .result-success {
     margin-top: 25px;
-    padding: 20px;
-    background-color: #e8f7ed;
-    color: #176b35;
-    border: 1px solid #91d5a5;
-    border-radius: 10px;
+    padding: 24px;
+
+    background: var(--arsa-success-bg);
+    color: var(--arsa-success);
+
+    border: 1px solid #b9e6ca;
+    border-radius: 13px;
+
+    box-shadow: 0 4px 15px rgba(22, 131, 75, 0.04);
 }
 
 .result-success h2 {
-    margin-bottom: 15px;
-    color: #176b35;
+    margin-bottom: 16px;
+    color: #176b3d;
+    font-size: 19px;
 }
 
 .result-success p {
-    margin: 10px 0;
-    line-height: 1.6;
+    margin: 11px 0;
+    line-height: 1.7;
 }
 
 .result-success hr {
     border: none;
-    border-top: 1px solid #b8ddc2;
-    margin: 18px 0;
+    border-top: 1px solid #c8e6d1;
+    margin: 19px 0;
 }
 
 .result-info {
     margin-top: 20px;
-    padding: 18px 20px;
-    background-color: #f7f9fc;
-    color: #465467;
-    border: 1px solid #dce3ec;
-    border-radius: 10px;
-    font-size: 15px;
-    line-height: 1.6;
+    padding: 20px;
+
+    background: #f6f6f8;
+    color: #51535a;
+
+    border: 1px solid var(--arsa-border);
+    border-radius: 12px;
+
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-
-/* ==========================================
-   MENSAJES DE ERROR ANTIGUOS
-========================================== */
+/* 16. MENSAJES DE ERROR ANTIGUOS */
 
 .error {
     margin-top: 20px;
-    padding: 16px;
-    background: #fff1f2;
-    border: 1px solid #fecdd3;
-    color: #be123c;
-    border-radius: 9px;
+    padding: 17px;
+
+    background: var(--arsa-danger-bg);
+    border: 1px solid #f0c0c5;
+    color: var(--arsa-danger);
+
+    border-radius: 10px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-
-/* ==========================================
-   PIE DE PÁGINA
-========================================== */
+/* 17. PIE DE PÁGINA */
 
 .footer {
-    color: #94a3b8;
+    color: #999ba3;
     text-align: center;
-    padding: 30px 15px;
-    font-size: 12px;
+    padding: 27px 15px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(0, 0, 0, 0.035);
+    margin-top: auto;
 }
 
+/* 18. AJUSTES PARA PÁGINAS DE PAGOS */
 
-/* ==========================================
-   RESPONSIVE - TABLET
-========================================== */
+.payment-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
 
-@media (max-width: 850px) {
+.payment-card {
+    width: 100%;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid var(--arsa-border);
+    box-shadow: var(--arsa-shadow);
+}
 
+.payment-form {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+}
+
+/* 19. SELECCIÓN DE TEXTO */
+
+::selection {
+    background: rgba(181, 18, 34, 0.18);
+    color: #6f0b15;
+}
+
+/* 20. TABLET */
+
+@media (max-width: 1000px) {
     .sidebar {
-        width: 210px;
+        width: 235px;
+        min-width: 235px;
+        flex-basis: 235px;
     }
 
     .container {
-        padding: 0 25px;
+        padding: 35px 27px;
     }
 
     .topbar {
-        padding: 0 25px;
+        padding: 0 27px;
     }
 
+    .brand-logo {
+        height: 100px;
+    }
 }
 
-
-/* ==========================================
-   RESPONSIVE - CELULARES
-========================================== */
+/* 21. CELULARES */
 
 @media (max-width: 650px) {
-
     .layout {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
         padding: 18px;
+        overflow: visible;
+    }
+
+    .sidebar::before {
+        width: 100%;
+        height: 3px;
     }
 
     .brand {
-        padding: 0 8px 15px;
+        padding: 5px 8px 16px;
+    }
+
+    .brand-logo {
+        height: 85px;
+        max-width: 180px;
+        margin-bottom: 12px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
     }
 
     .menu-title {
@@ -492,7 +766,7 @@ button:focus-visible {
     }
 
     .menu {
-        display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         gap: 7px;
         margin-top: 15px;
@@ -520,26 +794,44 @@ button:focus-visible {
         transform: none;
     }
 
+    .menu a.active::before {
+        display: none;
+    }
+
     .sidebar-bottom {
         display: none;
     }
 
     .topbar {
-        min-height: 60px;
+        min-height: 62px;
         padding: 0 18px;
+        position: relative;
     }
 
     .container {
-        margin: 28px auto;
-        padding: 0 16px;
+        margin: 0 auto;
+        padding: 28px 16px;
+    }
+
+    .header {
+        margin-bottom: 24px;
     }
 
     .header h1 {
-        font-size: 24px;
+        font-size: 25px;
+    }
+
+    .header p {
+        font-size: 13px;
     }
 
     .card {
-        padding: 23px 18px;
+        padding: 24px 18px;
+        border-radius: 13px;
+    }
+
+    .card h2 {
+        font-size: 18px;
     }
 
     .form-grid,
@@ -548,39 +840,81 @@ button:focus-visible {
         gap: 0;
     }
 
+    .info-card {
+        margin-bottom: 16px;
+    }
+
     button {
         width: 100%;
     }
 
     .admin-feedback {
         padding: 16px;
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .result-success {
-        padding: 17px;
+        padding: 18px;
     }
 
+    .resultado {
+        padding: 19px;
+    }
+
+    .payment-container {
+        margin: 0 auto;
+    }
+
+    .payment-card {
+        padding: 22px 17px;
+    }
+
+    .payment-form {
+        max-width: 100%;
+    }
+
+    .footer {
+        padding: 22px 12px;
+    }
 }
 
-
-/* ==========================================
-   RESPONSIVE - PANTALLAS PEQUEÑAS
-========================================== */
+/* 22. PANTALLAS PEQUEÑAS */
 
 @media (max-width: 380px) {
-
     .menu a {
         font-size: 11px;
         padding: 9px;
     }
 
     .header h1 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .topbar p {
-        font-size: 12px;
+        font-size: 11px;
     }
 
+    .card {
+        padding: 20px 15px;
+    }
+
+    .payment-card {
+        padding: 19px 14px;
+    }
+
+    input {
+        padding: 13px;
+    }
+}
+
+/* 23. ACCESIBILIDAD Y MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

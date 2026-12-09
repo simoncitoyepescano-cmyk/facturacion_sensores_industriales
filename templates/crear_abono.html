@@ -6,12 +6,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Registrar Abono | Facturación</title>
+    <title>Registrar Abono | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
+
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
+            line-height: 1.5;
+        }
+
+
+        /* ==========================================
+           MENSAJES DEL SISTEMA
+        ========================================== */
+
         .admin-feedback {
             margin-top: 25px;
             padding: 16px 20px;
@@ -28,6 +85,11 @@
             color: #a12626;
             border-color: #f0bcbc;
         }
+
+
+        /* ==========================================
+           CONFIRMACIÓN DEL PAGO
+        ========================================== */
 
         .payment-details {
             margin-top: 25px;
@@ -71,6 +133,11 @@
             font-size: 13px;
         }
 
+
+        /* ==========================================
+           INFORMACIÓN DEL PAGO
+        ========================================== */
+
         .payment-info {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -82,6 +149,7 @@
             background: #ffffff;
             border: 1px solid #dcfce7;
             border-radius: 10px;
+            min-width: 0;
         }
 
         .payment-info-item span {
@@ -96,6 +164,11 @@
             font-size: 16px;
             overflow-wrap: anywhere;
         }
+
+
+        /* ==========================================
+           VALOR DEL ABONO
+        ========================================== */
 
         .payment-amount {
             margin-top: 14px;
@@ -115,7 +188,13 @@
         .payment-amount strong {
             color: #1d4ed8;
             font-size: 22px;
+            overflow-wrap: anywhere;
         }
+
+
+        /* ==========================================
+           SALDO PENDIENTE
+        ========================================== */
 
         .payment-balance {
             margin-top: 20px;
@@ -137,9 +216,26 @@
         .payment-balance strong {
             color: #15803d;
             font-size: 27px;
+            overflow-wrap: anywhere;
         }
 
-        @media (max-width: 600px) {
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+
             .payment-info {
                 grid-template-columns: 1fr;
             }
@@ -147,23 +243,47 @@
             .payment-details {
                 padding: 17px;
             }
+
+            .payment-success-header h2 {
+                font-size: 17px;
+            }
+
         }
+
     </style>
+
 </head>
 
 <body>
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+
+    <!-- ==========================================
+         MENÚ LATERAL ARSA
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
 
+
         <p class="menu-title">MENÚ PRINCIPAL</p>
+
 
         <nav class="menu">
 
@@ -204,33 +324,59 @@
 
         </nav>
 
+
         <div class="sidebar-bottom">
-            Sistema de Facturación<br>
-            Versión 1.0
+
+            <strong>ARSA TECHNOLOGY</strong><br>
+
+            Sistema de gestión empresarial<br>
+
+            <span>Versión 1.0 · 2026</span>
+
         </div>
 
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
     <main class="main">
 
+
         <header class="topbar">
-            <p>Panel principal / Abonos</p>
+
+            <p>ARSA / Operaciones / Registrar abono</p>
+
             <div class="user">A</div>
+
         </header>
+
+
 
         <div class="container">
 
+
+            <!-- ENCABEZADO -->
+
             <div class="header">
+
                 <h1>Registrar abono</h1>
 
                 <p>
                     Registra un pago parcial y descuéntalo directamente
                     del valor actual de una factura.
                 </p>
+
             </div>
 
+
+
+            <!-- ==========================================
+                 FORMULARIO DE ABONO
+            ========================================== -->
 
             <section class="card">
 
@@ -240,9 +386,11 @@
                     Identifica al cliente y la factura que recibirá el pago.
                 </p>
 
+
                 <form action="/guardar_abono" method="POST">
 
                     <div class="form-group">
+
                         <label for="nit">NIT del cliente</label>
 
                         <input
@@ -252,10 +400,12 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ nit if nit is defined else '' }}"
                             required>
+
                     </div>
 
 
                     <div class="form-group">
+
                         <label for="numero_factura">
                             Número de factura
                         </label>
@@ -268,10 +418,12 @@
                             placeholder="Ingrese el número de factura"
                             value="{{ numero_factura if numero_factura is defined else '' }}"
                             required>
+
                     </div>
 
 
                     <div class="form-group">
+
                         <label for="valor_abono">
                             Valor del abono
                         </label>
@@ -284,6 +436,7 @@
                             step="0.01"
                             placeholder="Ingrese el valor que desea abonar"
                             required>
+
                     </div>
 
 
@@ -294,7 +447,11 @@
                 </form>
 
 
-                <!-- MENSAJES DE ERROR O MENSAJES GENERALES -->
+
+                <!-- ==========================================
+                     MENSAJES DE ERROR O GENERALES
+                ========================================== -->
+
                 {% if mensaje is defined and mensaje %}
 
                     {% if estado != "exito" %}
@@ -314,7 +471,11 @@
                 {% endif %}
 
 
-                <!-- RESUMEN DEL ABONO -->
+
+                <!-- ==========================================
+                     RESUMEN DEL ABONO PARCIAL
+                ========================================== -->
+
                 {% if estado == "exito" and nuevo_valor is defined %}
 
                     <div class="payment-details">
@@ -324,8 +485,13 @@
                             <div class="success-icon">✓</div>
 
                             <div>
+
                                 <h2>Abono registrado correctamente</h2>
-                                <p>La información del abono ha sido guardada.</p>
+
+                                <p>
+                                    La información del pago ha sido guardada.
+                                </p>
+
                             </div>
 
                         </div>
@@ -334,13 +500,20 @@
                         <div class="payment-info">
 
                             <div class="payment-info-item">
+
                                 <span>NIT del cliente</span>
+
                                 <strong>{{ nit }}</strong>
+
                             </div>
 
+
                             <div class="payment-info-item">
+
                                 <span>Número de factura</span>
+
                                 <strong>{{ numero_factura }}</strong>
+
                             </div>
 
                         </div>
@@ -372,7 +545,11 @@
                 {% endif %}
 
 
-                <!-- RESUMEN DEL PAGO TOTAL -->
+
+                <!-- ==========================================
+                     RESUMEN DEL PAGO TOTAL
+                ========================================== -->
+
                 {% if estado == "exito" and valor_pagado is defined %}
 
                     <div class="payment-details">
@@ -382,8 +559,13 @@
                             <div class="success-icon">✓</div>
 
                             <div>
+
                                 <h2>Pago total registrado correctamente</h2>
-                                <p>La factura ha quedado completamente pagada.</p>
+
+                                <p>
+                                    La factura ha quedado completamente pagada.
+                                </p>
+
                             </div>
 
                         </div>
@@ -392,13 +574,20 @@
                         <div class="payment-info">
 
                             <div class="payment-info-item">
+
                                 <span>NIT del cliente</span>
+
                                 <strong>{{ nit }}</strong>
+
                             </div>
 
+
                             <div class="payment-info-item">
+
                                 <span>Número de factura</span>
+
                                 <strong>{{ numero_factura }}</strong>
+
                             </div>
 
                         </div>
@@ -418,6 +607,7 @@
                         <div class="payment-balance">
 
                             <span>Saldo pendiente</span>
+
                             <strong>$0.00</strong>
 
                         </div>
@@ -431,9 +621,13 @@
         </div>
 
 
+
         <footer class="footer">
-            Sistema de Facturación de Sensores · 2026
+
+            ARSA TECHNOLOGY · SISTEMA DE FACTURACIÓN INDUSTRIAL · 2026
+
         </footer>
+
 
     </main>
 

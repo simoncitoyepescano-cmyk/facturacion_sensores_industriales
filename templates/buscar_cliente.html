@@ -6,68 +6,351 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Buscar Cliente | Facturación</title>
+    <title>Buscar Cliente | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
-        .admin-feedback {
-            margin-top: 25px;
-            padding: 18px 22px;
-            border-radius: 10px;
+
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
             font-size: 16px;
-            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
             line-height: 1.5;
-            text-align: center;
+        }
+
+
+        /* ==========================================
+           ENCABEZADO
+        ========================================== */
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 13px;
+            color: #a51020;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: #b51222;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+
+        /* ==========================================
+           TARJETA DE BÚSQUEDA
+        ========================================== */
+
+        .search-card {
+            max-width: 900px;
+            overflow: hidden;
+        }
+
+        .search-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 23px;
+        }
+
+        .search-card-heading h2 {
+            margin-bottom: 5px;
+        }
+
+        .search-card-heading p {
+            color: #85858d;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+
+        /* ==========================================
+           FORMULARIO DE BÚSQUEDA
+        ========================================== */
+
+        .search-card .form-group {
+            max-width: 650px;
+        }
+
+        .search-card input {
+            min-height: 49px;
+        }
+
+        .search-card button {
+            min-width: 190px;
+        }
+
+
+        /* ==========================================
+           RESULTADO DEL CLIENTE
+        ========================================== */
+
+        .client-details {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f5fbf7;
+            border: 1px solid #ccebd6;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(22, 131, 75, 0.045);
+        }
+
+        .client-details-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #d9ebdf;
+            margin-bottom: 20px;
+        }
+
+        .client-success-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            min-width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #dcfce7;
+            color: #16834b;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .client-details-header h2 {
+            color: #176b3d;
+            font-size: 18px;
+            margin: 0 0 5px;
+        }
+
+        .client-details-header p {
+            color: #688273;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .client-data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .client-data-item {
+            padding: 17px;
+            background: #ffffff;
+            border: 1px solid #e0eee4;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .client-data-item span {
+            display: block;
+            color: #78857d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .client-data-item strong {
+            display: block;
+            color: #242529;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* ==========================================
+           MENSAJES DEL SISTEMA
+        ========================================== */
+
+        .admin-feedback {
+            margin-top: 22px;
+            padding: 17px 20px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.6;
+            text-align: left;
             border: 1px solid;
         }
 
         .admin-feedback-success {
-            background-color: #e8f7ed;
-            color: #176b35;
-            border-color: #91d5a5;
+            background: #eaf8ef;
+            color: #176b3d;
+            border-color: #b9e6ca;
         }
 
         .admin-feedback-error {
-            background-color: #fdecec;
-            color: #a12626;
-            border-color: #efaaaa;
+            background: #fff0f1;
+            color: #a12632;
+            border-color: #f0c0c5;
         }
 
-        .client-details {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #e8f7ed;
-            color: #176b35;
-            border: 1px solid #91d5a5;
-            border-radius: 10px;
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .search-card-heading {
+                align-items: flex-start;
+            }
+
+            .search-card-icon {
+                width: 42px;
+                min-width: 42px;
+                height: 42px;
+            }
+
+            .search-card button {
+                width: 100%;
+            }
+
+            .client-details {
+                padding: 18px;
+            }
+
+            .client-data-grid {
+                grid-template-columns: 1fr;
+            }
+
         }
 
-        .client-details h2 {
-            margin-bottom: 15px;
-        }
-
-        .client-details p {
-            margin: 10px 0;
-            line-height: 1.6;
-        }
     </style>
+
 </head>
+
 
 <body>
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+
+    <!-- ==========================================
+         MENÚ LATERAL ARSA
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
 
+
         <p class="menu-title">MENÚ PRINCIPAL</p>
+
 
         <nav class="menu">
 
@@ -108,44 +391,98 @@
 
         </nav>
 
+
         <div class="sidebar-bottom">
-            Sistema de Facturación<br>
-            Versión 1.0
+
+            <strong>ARSA TECHNOLOGY</strong><br>
+
+            Sistema de gestión empresarial<br>
+
+            <span>Versión 1.0 · 2026</span>
+
         </div>
 
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
     <main class="main">
 
+
         <header class="topbar">
-            <p>Panel de administración / Consultas</p>
+
+            <p>ARSA / Operaciones / Consulta de clientes</p>
+
             <div class="user">A</div>
+
         </header>
+
+
 
         <div class="container">
 
+
+            <!-- ENCABEZADO -->
+
             <div class="header">
-                <h1>Consulta de clientes</h1>
-                <p>Consulta la información de tus clientes utilizando su NIT.</p>
+
+                <div class="page-eyebrow">
+                    CONSULTA DE INFORMACIÓN
+                </div>
+
+                <h1>Buscar clientes</h1>
+
+                <p>
+                    Accede rápidamente a la información registrada
+                    de tus clientes mediante su número de identificación tributaria.
+                </p>
+
             </div>
 
 
-            <!-- BUSCAR CLIENTE -->
-            <section class="card">
 
-                <h2>Buscar cliente</h2>
+            <!-- ==========================================
+                 FORMULARIO DE BÚSQUEDA
+            ========================================== -->
 
-                <p class="card-description">
-                    Introduce el NIT para consultar la información registrada.
-                </p>
+            <section class="card search-card">
+
+
+                <div class="search-card-heading">
+
+                    <div class="search-card-icon">
+                        🔍
+                    </div>
+
+                    <div>
+
+                        <div class="section-label">
+                            CONSULTA DE REGISTROS
+                        </div>
+
+                        <h2>Buscar cliente</h2>
+
+                        <p>
+                            Introduce el NIT para localizar un cliente.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
 
                 <form action="/buscar_cliente" method="GET">
 
                     <div class="form-group">
 
-                        <label for="nit">NIT del cliente</label>
+                        <label for="nit">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -157,59 +494,109 @@
 
                     </div>
 
-                    <button type="submit">Buscar cliente</button>
+
+                    <button type="submit">
+                        🔍 Buscar cliente
+                    </button>
 
                 </form>
 
 
-                <!-- RESULTADO DEL CLIENTE -->
+
+                <!-- ==========================================
+                     RESULTADO DEL CLIENTE
+                ========================================== -->
+
                 {% if cliente is defined and cliente %}
 
                     <div class="client-details">
 
-                        <h2>✓ Cliente encontrado</h2>
+                        <div class="client-details-header">
 
-                        <p>
-                            <strong>NIT:</strong>
-                            {{ cliente[0] }}
-                        </p>
+                            <div class="client-success-icon">
+                                ✓
+                            </div>
 
-                        <p>
-                            <strong>Nombre:</strong>
-                            {{ cliente[1] }}
-                        </p>
+                            <div>
+
+                                <h2>Cliente encontrado</h2>
+
+                                <p>
+                                    La información del cliente está registrada en ARSA.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="client-data-grid">
+
+                            <div class="client-data-item">
+
+                                <span>NIT del cliente</span>
+
+                                <strong>
+                                    {{ cliente[0] }}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="client-data-item">
+
+                                <span>Nombre del cliente</span>
+
+                                <strong>
+                                    {{ cliente[1] }}
+                                </strong>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
                 {% endif %}
 
 
-                <!-- MENSAJES DEL SISTEMA -->
+
+                <!-- ==========================================
+                     MENSAJES DEL SISTEMA
+                ========================================== -->
+
                 {% if mensaje is defined and mensaje %}
 
-                    {% if estado == "exito" %}
-
-                        <div class="admin-feedback admin-feedback-success">
-                            ✓ {{ mensaje }}
-                        </div>
-
-                    {% else %}
+                    {% if estado != "exito" %}
 
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje }}
+                        </div>
+
+                    {% elif not (cliente is defined and cliente) %}
+
+                        <div class="admin-feedback admin-feedback-success">
+                            ✓ {{ mensaje }}
                         </div>
 
                     {% endif %}
 
                 {% endif %}
 
+
             </section>
+
 
         </div>
 
+
+
         <footer class="footer">
-            Sistema de Facturación de Sensores · 2026
+
+            ARSA TECHNOLOGY · SISTEMA DE FACTURACIÓN INDUSTRIAL · 2026
+
         </footer>
+
 
     </main>
 

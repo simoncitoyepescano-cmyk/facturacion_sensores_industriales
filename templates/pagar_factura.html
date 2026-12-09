@@ -6,22 +6,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pagar factura | Facturación</title>
+    <title>Pagar factura | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 13px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+            box-sizing: border-box;
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           CONTENEDOR DE PAGOS
+        ========================================== */
+
         .payment-container {
+            width: 100%;
             max-width: 850px;
-            margin: 35px auto;
+            margin: 0 auto;
         }
 
         .payment-card {
+            width: 100%;
             background: white;
             padding: 35px;
             border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e6e7eb;
+            box-shadow: 0 8px 30px rgba(25, 25, 30, 0.055);
+            box-sizing: border-box;
         }
 
         .payment-header {
@@ -36,8 +92,8 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 18px;
-            background: #e8f5ed;
-            color: #198754;
+            background: #fff0f1;
+            color: #b51222;
             border-radius: 50%;
             font-size: 35px;
         }
@@ -52,7 +108,12 @@
             line-height: 1.6;
         }
 
+        /* ==========================================
+           FORMULARIO
+        ========================================== */
+
         .payment-form {
+            width: 100%;
             max-width: 550px;
             margin: auto;
         }
@@ -80,8 +141,8 @@
         }
 
         .payment-form input:focus {
-            border-color: #198754;
-            box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+            border-color: #b51222;
+            box-shadow: 0 0 0 3px rgba(181, 18, 34, 0.12);
         }
 
         .payment-button {
@@ -89,7 +150,7 @@
             padding: 15px;
             border: none;
             border-radius: 9px;
-            background: #198754;
+            background: #b51222;
             color: white;
             font-size: 16px;
             font-weight: 700;
@@ -98,9 +159,13 @@
         }
 
         .payment-button:hover {
-            background: #146c43;
+            background: #850d19;
             transform: translateY(-1px);
         }
+
+        /* ==========================================
+           AVISO IMPORTANTE
+        ========================================== */
 
         .payment-warning {
             margin-top: 25px;
@@ -112,6 +177,10 @@
             line-height: 1.6;
             font-size: 14px;
         }
+
+        /* ==========================================
+           MENSAJES DEL SISTEMA
+        ========================================== */
 
         .payment-feedback {
             margin-bottom: 25px;
@@ -137,19 +206,58 @@
             margin-bottom: 5px;
         }
 
+        .payment-feedback p {
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           PIE DEL FORMULARIO
+        ========================================== */
+
         .payment-footer {
             text-align: center;
             margin-top: 25px;
         }
 
         .payment-footer a {
-            color: #198754;
+            color: #b51222;
             text-decoration: none;
             font-weight: 600;
         }
 
         .payment-footer a:hover {
+            color: #850d19;
             text-decoration: underline;
+        }
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .payment-card {
+                padding: 22px 17px;
+            }
+
+            .payment-container {
+                margin: 0 auto;
+            }
+
+            .payment-header h1 {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
@@ -158,12 +266,24 @@
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+    <!-- ==========================================
+         BARRA LATERAL
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
 
         <p class="menu-title">MENÚ PRINCIPAL</p>
@@ -214,13 +334,18 @@
 
     </aside>
 
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="main">
 
         <header class="topbar">
-            <p>Menú principal / Gestión de pagos</p>
+
+            <p>Panel principal / Gestión de pagos</p>
+
             <div class="user">A</div>
+
         </header>
 
         <div class="container payment-container">
@@ -242,8 +367,8 @@
 
                 </div>
 
-
                 <!-- MENSAJES DEL SISTEMA -->
+
                 {% if mensaje %}
 
                     <div class="payment-feedback
@@ -254,26 +379,32 @@
                         {% endif %}">
 
                         {% if estado == 'exito' %}
+
                             <strong>✓ Pago registrado correctamente</strong>
+
                         {% else %}
+
                             <strong>⚠ No fue posible realizar el pago</strong>
+
                         {% endif %}
 
                         {{ mensaje }}
 
                         {% if valor_pagado is defined %}
+
                             <p>
                                 <strong>Valor pagado:</strong>
                                 ${{ "{:,.2f}".format(valor_pagado|float) }}
                             </p>
+
                         {% endif %}
 
                     </div>
 
                 {% endif %}
 
-
                 <!-- FORMULARIO DE PAGO -->
+
                 <form action="/guardar_pago_total"
                       method="POST"
                       class="payment-form">
@@ -291,11 +422,9 @@
                             placeholder="Ejemplo: 900123456"
                             required
                             maxlength="30"
-                            autocomplete="off"
-                        >
+                            autocomplete="off">
 
                     </div>
-
 
                     <div class="form-group">
 
@@ -309,11 +438,9 @@
                             name="numero_factura"
                             placeholder="Ingresa el número de factura"
                             required
-                            min="1"
-                        >
+                            min="1">
 
                     </div>
-
 
                     <button type="submit" class="payment-button">
                         ✓ Confirmar pago total
@@ -321,6 +448,7 @@
 
                 </form>
 
+                <!-- AVISO IMPORTANTE -->
 
                 <div class="payment-warning">
 
@@ -333,6 +461,7 @@
 
                 </div>
 
+                <!-- VOLVER A FACTURAS -->
 
                 <div class="payment-footer">
 
@@ -345,6 +474,10 @@
             </div>
 
         </div>
+
+        <footer class="footer">
+            ARSA Technology · Sistema de Facturación de Sensores · 2026
+        </footer>
 
     </main>
 

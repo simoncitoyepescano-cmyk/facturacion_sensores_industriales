@@ -6,86 +6,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Buscar Facturas | Facturación</title>
+    <title>Buscar Facturas | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
-        .admin-feedback {
-            margin-top: 25px;
-            padding: 18px 22px;
-            border-radius: 10px;
+
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
             font-size: 16px;
-            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
             line-height: 1.5;
-            text-align: center;
-            border: 1px solid;
         }
 
-        .admin-feedback-success {
-            background-color: #e8f7ed;
-            color: #176b35;
-            border-color: #91d5a5;
+
+        /* ==========================================
+           ENCABEZADO
+        ========================================== */
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 13px;
+            color: #a51020;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
 
-        .admin-feedback-error {
-            background-color: #fdecec;
-            color: #a12626;
-            border-color: #efaaaa;
+        .page-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: #b51222;
         }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            max-width: 700px;
+        }
+
+
+        /* ==========================================
+           TARJETAS DE CONSULTA
+        ========================================== */
+
+        .query-card {
+            max-width: 1000px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .query-card h2 {
+            color: #242529;
+            margin-bottom: 10px;
+        }
+
+        .query-card .card-description,
+        .query-card .query-description {
+            color: #85858d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .query-card .form-group {
+            max-width: 650px;
+        }
+
+        .query-card input {
+            min-height: 49px;
+        }
+
+        .query-card button {
+            min-width: 190px;
+        }
+
+
+        /* ==========================================
+           ETIQUETAS DE SECCIÓN
+        ========================================== */
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+
+        /* ==========================================
+           RESULTADOS EXITOSOS
+        ========================================== */
 
         .result-success {
             margin-top: 25px;
-            padding: 20px;
-            background-color: #e8f7ed;
-            color: #176b35;
-            border: 1px solid #91d5a5;
-            border-radius: 10px;
+            padding: 22px;
+            background: #f0faf3;
+            color: #176b3d;
+            border: 1px solid #c5e8d0;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(22, 131, 75, 0.04);
         }
 
         .result-success h2 {
+            color: #176b3d;
             margin-bottom: 15px;
+            font-size: 17px;
         }
 
         .result-success p {
             margin: 10px 0;
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .result-success hr {
             border: none;
-            border-top: 1px solid #b8ddc2;
+            border-top: 1px solid #cce6d4;
             margin: 18px 0;
         }
 
-        .result-info {
-            margin-top: 20px;
-            padding: 18px 20px;
-            background-color: #f7f9fc;
-            color: #465467;
-            border: 1px solid #dce3ec;
-            border-radius: 10px;
-            font-size: 15px;
-            line-height: 1.6;
-        }
+
+        /* ==========================================
+           RESULTADOS PENDIENTES
+        ========================================== */
 
         .result-pending {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #fff7e6;
-            color: #8a5700;
-            border: 1px solid #f0d18b;
-            border-radius: 10px;
+            margin-top: 22px;
+            padding: 22px;
+            background: #fff8e9;
+            color: #805400;
+            border: 1px solid #f0d9a6;
+            border-radius: 13px;
         }
 
         .result-pending h2 {
+            color: #805400;
             margin-bottom: 15px;
+            font-size: 17px;
         }
 
         .result-pending p {
             margin: 10px 0;
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .result-pending hr {
@@ -94,57 +216,56 @@
             margin: 18px 0;
         }
 
+
+        /* ==========================================
+           RESULTADOS PAGADOS
+        ========================================== */
+
         .result-paid {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #e8f7ed;
-            color: #176b35;
-            border: 1px solid #91d5a5;
-            border-radius: 10px;
+            margin-top: 22px;
+            padding: 22px;
+            background: #f0faf3;
+            color: #176b3d;
+            border: 1px solid #c5e8d0;
+            border-radius: 13px;
         }
 
         .result-paid h2 {
+            color: #176b3d;
             margin-bottom: 15px;
+            font-size: 17px;
         }
 
         .result-paid p {
             margin: 10px 0;
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .result-paid hr {
             border: none;
-            border-top: 1px solid #b8ddc2;
+            border-top: 1px solid #cce6d4;
             margin: 18px 0;
         }
 
-        .query-description {
-            color: #64748b;
+
+        /* ==========================================
+           INFORMACIÓN ADICIONAL
+        ========================================== */
+
+        .result-info {
+            margin-top: 20px;
+            padding: 18px 20px;
+            background: #f5f6f8;
+            color: #465467;
+            border: 1px solid #dce1e8;
+            border-radius: 11px;
             font-size: 14px;
-            margin-bottom: 18px;
             line-height: 1.6;
         }
 
-        .status-label {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .status-pending {
-            background-color: #ffedc2;
-            color: #875600;
-        }
-
-        .status-paid {
-            background-color: #c9f0d4;
-            color: #176b35;
-        }
-
         .client-information {
-            text-align: center;
+            text-align: left;
             margin-top: 20px;
             padding: 20px;
         }
@@ -155,24 +276,160 @@
 
         .client-information p {
             margin: 10px 0;
-            font-size: 16px;
+            font-size: 14px;
         }
+
+
+        /* ==========================================
+           ESTADOS DE FACTURAS
+        ========================================== */
+
+        .status-label {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+        }
+
+        .status-pending {
+            background: #ffedc2;
+            color: #875600;
+            border: 1px solid #f0d18b;
+        }
+
+        .status-paid {
+            background: #d9f5e2;
+            color: #176b35;
+            border: 1px solid #b9e6ca;
+        }
+
+
+        /* ==========================================
+           MENSAJES DEL SISTEMA
+        ========================================== */
+
+        .admin-feedback {
+            margin-top: 22px;
+            padding: 17px 20px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.6;
+            text-align: left;
+            border: 1px solid;
+        }
+
+        .admin-feedback-success {
+            background: #eaf8ef;
+            color: #176b3d;
+            border-color: #b9e6ca;
+        }
+
+        .admin-feedback-error {
+            background: #fff0f1;
+            color: #a12632;
+            border-color: #f0c0c5;
+        }
+
+
+        /* ==========================================
+           SEPARADORES DE RESULTADOS
+        ========================================== */
+
+        .result-divider {
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 30px 0;
+            color: #999ba3;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .result-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #dedfe3;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .query-card button {
+                width: 100%;
+            }
+
+            .result-success,
+            .result-pending,
+            .result-paid {
+                padding: 17px;
+            }
+
+            .client-information {
+                text-align: left;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+
+    <!-- ==========================================
+         MENÚ LATERAL ARSA
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
 
+
         <p class="menu-title">MENÚ PRINCIPAL</p>
+
 
         <nav class="menu">
 
@@ -213,32 +470,69 @@
 
         </nav>
 
+
         <div class="sidebar-bottom">
-            Sistema de Facturación<br>
-            Versión 1.0
+
+            <strong>ARSA TECHNOLOGY</strong><br>
+
+            Sistema de gestión empresarial<br>
+
+            <span>Versión 1.0 · 2026</span>
+
         </div>
 
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
     <main class="main">
 
+
         <header class="topbar">
-            <p>Panel de administración / Consultas</p>
+
+            <p>ARSA / Operaciones / Consulta de facturas</p>
+
             <div class="user">A</div>
+
         </header>
+
+
 
         <div class="container">
 
+
+            <!-- ENCABEZADO -->
+
             <div class="header">
+
+                <div class="page-eyebrow">
+                    CONSULTA Y CONTROL DE FACTURACIÓN
+                </div>
+
                 <h1>Consulta de facturas</h1>
-                <p>Consulta las facturas y los valores registrados a tus clientes.</p>
+
+                <p>
+                    Consulta las facturas registradas, verifica los saldos
+                    pendientes y revisa el historial de pagos de tus clientes.
+                </p>
+
             </div>
 
 
-            <!-- BUSCAR FACTURAS POR NIT -->
-            <section class="card">
+
+            <!-- ==========================================
+                 BUSCAR FACTURAS POR NIT
+            ========================================== -->
+
+            <section class="card query-card">
+
+                <div class="section-label">
+                    CONSULTA POR CLIENTE
+                </div>
 
                 <h2>Buscar facturas por NIT</h2>
 
@@ -246,10 +540,14 @@
                     Consulta todas las facturas asociadas a un cliente.
                 </p>
 
+
                 <form action="/buscar_facturas" method="GET">
 
                     <div class="form-group">
-                        <label for="nit_busqueda">NIT del cliente</label>
+
+                        <label for="nit_busqueda">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -258,11 +556,15 @@
                             placeholder="Ingrese el NIT"
                             value="{{ request.args.get('nit', '') if tipo_consulta is not defined or tipo_consulta == 'nit' else '' }}"
                             required>
+
                     </div>
 
-                    <button type="submit">Buscar facturas</button>
+                    <button type="submit">
+                        🔍 Buscar facturas
+                    </button>
 
                 </form>
+
 
                 {% if tipo_consulta is defined and tipo_consulta == "nit" %}
 
@@ -272,10 +574,16 @@
 
                             <h2>✓ Información del cliente</h2>
 
-                            <p><strong>NIT:</strong> {{ cliente[0] }}</p>
-                            <p><strong>Nombre:</strong> {{ cliente[1] }}</p>
+                            <p>
+                                <strong>NIT:</strong> {{ cliente[0] }}
+                            </p>
+
+                            <p>
+                                <strong>Nombre:</strong> {{ cliente[1] }}
+                            </p>
 
                         </div>
+
 
                         {% if facturas %}
 
@@ -287,18 +595,53 @@
 
                                     <hr>
 
-                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
-                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
-                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
-                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
-                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
-                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
-                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
+                                    <p>
+                                        <strong>Número de factura:</strong>
+                                        {{ factura[0] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>NIT:</strong>
+                                        {{ factura[1] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Número de servicios:</strong>
+                                        {{ factura[2] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Precio por sensor:</strong>
+                                        ${{ "{:,.2f}".format(factura[3]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>IVA:</strong>
+                                        ${{ "{:,.2f}".format(factura[4]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Saldo pendiente:</strong>
+                                        ${{ "{:,.2f}".format(factura[5]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Fecha:</strong>
+                                        {{ factura[6] }}
+                                    </p>
 
                                     {% if factura[5]|float == 0 %}
-                                        <span class="status-label status-paid">✓ PAGADA</span>
+
+                                        <span class="status-label status-paid">
+                                            ✓ PAGADA
+                                        </span>
+
                                     {% else %}
-                                        <span class="status-label status-pending">PENDIENTE</span>
+
+                                        <span class="status-label status-pending">
+                                            PENDIENTE
+                                        </span>
+
                                     {% endif %}
 
                                 {% endfor %}
@@ -313,11 +656,13 @@
 
                         {% endif %}
 
+
                     {% elif cliente is defined %}
 
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ No existe un cliente registrado con ese NIT.
                         </div>
+
 
                     {% elif mensaje is defined and mensaje %}
 
@@ -332,19 +677,31 @@
             </section>
 
 
-            <!-- BUSCAR FACTURA POR NÚMERO -->
-            <section class="card" style="margin-top: 30px;">
+
+            <!-- ==========================================
+                 BUSCAR FACTURA POR NÚMERO
+            ========================================== -->
+
+            <section class="card query-card">
+
+                <div class="section-label">
+                    CONSULTA INDIVIDUAL
+                </div>
 
                 <h2>Buscar factura por número</h2>
 
                 <p class="card-description">
-                    Consulta una factura utilizando su número.
+                    Consulta una factura utilizando su número de identificación.
                 </p>
+
 
                 <form action="/buscar_factura_numero" method="GET">
 
                     <div class="form-group">
-                        <label for="numero_factura">Número de factura</label>
+
+                        <label for="numero_factura">
+                            Número de factura
+                        </label>
 
                         <input
                             type="number"
@@ -354,11 +711,15 @@
                             placeholder="Ingrese el número de factura"
                             value="{{ request.args.get('numero_factura', '') if tipo_consulta is defined and tipo_consulta == 'numero' else '' }}"
                             required>
+
                     </div>
 
-                    <button type="submit">Buscar factura</button>
+                    <button type="submit">
+                        🔍 Buscar factura
+                    </button>
 
                 </form>
+
 
                 {% if tipo_consulta is defined and tipo_consulta == "numero" %}
 
@@ -368,28 +729,67 @@
 
                             <h2>✓ Factura encontrada</h2>
 
-                            <p><strong>Número de factura:</strong> {{ factura_encontrada[0] }}</p>
-                            <p><strong>NIT:</strong> {{ factura_encontrada[1] }}</p>
-                            <p><strong>Número de servicios:</strong> {{ factura_encontrada[2] }}</p>
-                            <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura_encontrada[3]|float) }}</p>
-                            <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura_encontrada[4]|float) }}</p>
-                            <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura_encontrada[5]|float) }}</p>
-                            <p><strong>Fecha:</strong> {{ factura_encontrada[6] }}</p>
+                            <p>
+                                <strong>Número de factura:</strong>
+                                {{ factura_encontrada[0] }}
+                            </p>
+
+                            <p>
+                                <strong>NIT:</strong>
+                                {{ factura_encontrada[1] }}
+                            </p>
+
+                            <p>
+                                <strong>Número de servicios:</strong>
+                                {{ factura_encontrada[2] }}
+                            </p>
+
+                            <p>
+                                <strong>Precio por sensor:</strong>
+                                ${{ "{:,.2f}".format(factura_encontrada[3]|float) }}
+                            </p>
+
+                            <p>
+                                <strong>IVA:</strong>
+                                ${{ "{:,.2f}".format(factura_encontrada[4]|float) }}
+                            </p>
+
+                            <p>
+                                <strong>Saldo pendiente:</strong>
+                                ${{ "{:,.2f}".format(factura_encontrada[5]|float) }}
+                            </p>
+
+                            <p>
+                                <strong>Fecha:</strong>
+                                {{ factura_encontrada[6] }}
+                            </p>
+
 
                             {% if factura_encontrada[5]|float == 0 %}
-                                <span class="status-label status-paid">✓ PAGADA</span>
+
+                                <span class="status-label status-paid">
+                                    ✓ PAGADA
+                                </span>
+
                             {% else %}
-                                <span class="status-label status-pending">PENDIENTE</span>
+
+                                <span class="status-label status-pending">
+                                    PENDIENTE
+                                </span>
+
                             {% endif %}
 
                         </div>
 
                     {% endif %}
 
+
                     {% if mensaje is defined and mensaje %}
+
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje }}
                         </div>
+
                     {% endif %}
 
                 {% endif %}
@@ -397,20 +797,32 @@
             </section>
 
 
-            <!-- TOTAL POR PAGAR -->
-            <section class="card" style="margin-top: 30px;">
+
+            <!-- ==========================================
+                 TOTAL POR PAGAR
+            ========================================== -->
+
+            <section class="card query-card">
+
+                <div class="section-label">
+                    RESUMEN FINANCIERO
+                </div>
 
                 <h2>Total por pagar</h2>
 
                 <p class="card-description">
-                    Calcula la suma de los saldos pendientes de todas las facturas
-                    registradas para un cliente.
+                    Calcula la suma de los saldos pendientes de todas las
+                    facturas registradas para un cliente.
                 </p>
+
 
                 <form action="/sumar_facturas_cliente" method="GET">
 
                     <div class="form-group">
-                        <label for="nit_total">NIT del cliente</label>
+
+                        <label for="nit_total">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -419,11 +831,15 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'total' else '' }}"
                             required>
+
                     </div>
 
-                    <button type="submit">Calcular total por pagar</button>
+                    <button type="submit">
+                        💰 Calcular total por pagar
+                    </button>
 
                 </form>
+
 
                 {% if tipo_consulta is defined and tipo_consulta == "total" %}
 
@@ -433,8 +849,15 @@
 
                             <h2>✓ Resumen de facturación</h2>
 
-                            <p><strong>NIT:</strong> {{ cliente_total[0] }}</p>
-                            <p><strong>Nombre del cliente:</strong> {{ cliente_total[1] }}</p>
+                            <p>
+                                <strong>NIT:</strong>
+                                {{ cliente_total[0] }}
+                            </p>
+
+                            <p>
+                                <strong>Nombre del cliente:</strong>
+                                {{ cliente_total[1] }}
+                            </p>
 
                             <hr>
 
@@ -447,10 +870,13 @@
 
                     {% endif %}
 
+
                     {% if mensaje is defined and mensaje %}
+
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje }}
                         </div>
+
                     {% endif %}
 
                 {% endif %}
@@ -458,8 +884,16 @@
             </section>
 
 
-            <!-- FACTURAS PENDIENTES -->
-            <section class="card" style="margin-top: 30px;">
+
+            <!-- ==========================================
+                 FACTURAS PENDIENTES
+            ========================================== -->
+
+            <section class="card query-card">
+
+                <div class="section-label">
+                    CONTROL DE CARTERA
+                </div>
 
                 <h2>Facturas pendientes</h2>
 
@@ -467,10 +901,14 @@
                     Consulta las facturas que todavía tienen un saldo por pagar.
                 </p>
 
+
                 <form action="/facturas_pendientes" method="GET">
 
                     <div class="form-group">
-                        <label for="nit_pendientes">NIT del cliente</label>
+
+                        <label for="nit_pendientes">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -479,11 +917,15 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'pendientes' else '' }}"
                             required>
+
                     </div>
 
-                    <button type="submit">Consultar pendientes</button>
+                    <button type="submit">
+                        📋 Consultar pendientes
+                    </button>
 
                 </form>
+
 
                 {% if tipo_consulta is defined and tipo_consulta == "pendientes" %}
 
@@ -494,14 +936,17 @@
                             <h2>👤 Información del cliente</h2>
 
                             <p>
-                                <strong>Cliente:</strong> {{ cliente[1] }}
+                                <strong>Cliente:</strong>
+                                {{ cliente[1] }}
                             </p>
 
                             <p>
-                                <strong>NIT:</strong> {{ cliente[0] }}
+                                <strong>NIT:</strong>
+                                {{ cliente[0] }}
                             </p>
 
                         </div>
+
 
                         {% if facturas %}
 
@@ -511,13 +956,40 @@
 
                                     <h2>Factura pendiente</h2>
 
-                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
-                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
-                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
-                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
-                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
-                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
-                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
+                                    <p>
+                                        <strong>Número de factura:</strong>
+                                        {{ factura[0] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>NIT:</strong>
+                                        {{ factura[1] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Número de servicios:</strong>
+                                        {{ factura[2] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Precio por sensor:</strong>
+                                        ${{ "{:,.2f}".format(factura[3]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>IVA:</strong>
+                                        ${{ "{:,.2f}".format(factura[4]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Saldo pendiente:</strong>
+                                        ${{ "{:,.2f}".format(factura[5]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Fecha:</strong>
+                                        {{ factura[6] }}
+                                    </p>
 
                                     <span class="status-label status-pending">
                                         PENDIENTE DE PAGO
@@ -526,6 +998,7 @@
                                 </div>
 
                             {% endfor %}
+
 
                         {% else %}
 
@@ -542,11 +1015,13 @@
 
                         {% endif %}
 
+
                     {% elif cliente is defined %}
 
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ No existe un cliente registrado con ese NIT.
                         </div>
+
 
                     {% elif mensaje is defined and mensaje %}
 
@@ -561,8 +1036,16 @@
             </section>
 
 
-            <!-- FACTURAS PAGADAS -->
-            <section class="card" style="margin-top: 30px;">
+
+            <!-- ==========================================
+                 FACTURAS PAGADAS
+            ========================================== -->
+
+            <section class="card query-card">
+
+                <div class="section-label">
+                    HISTORIAL DE PAGOS
+                </div>
 
                 <h2>Facturas pagadas</h2>
 
@@ -571,10 +1054,14 @@
                     después de realizar abonos o pagos.
                 </p>
 
+
                 <form action="/facturas_pagadas" method="GET">
 
                     <div class="form-group">
-                        <label for="nit_pagadas">NIT del cliente</label>
+
+                        <label for="nit_pagadas">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -583,11 +1070,15 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'pagadas' else '' }}"
                             required>
+
                     </div>
 
-                    <button type="submit">Consultar facturas pagadas</button>
+                    <button type="submit">
+                        ✓ Consultar facturas pagadas
+                    </button>
 
                 </form>
+
 
                 {% if tipo_consulta is defined and tipo_consulta == "pagadas" %}
 
@@ -598,14 +1089,17 @@
                             <h2>👤 Información del cliente</h2>
 
                             <p>
-                                <strong>Cliente:</strong> {{ cliente[1] }}
+                                <strong>Cliente:</strong>
+                                {{ cliente[1] }}
                             </p>
 
                             <p>
-                                <strong>NIT:</strong> {{ cliente[0] }}
+                                <strong>NIT:</strong>
+                                {{ cliente[0] }}
                             </p>
 
                         </div>
+
 
                         {% if facturas %}
 
@@ -615,13 +1109,40 @@
 
                                     <h2>✓ Factura pagada</h2>
 
-                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
-                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
-                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
-                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
-                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
-                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
-                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
+                                    <p>
+                                        <strong>Número de factura:</strong>
+                                        {{ factura[0] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>NIT:</strong>
+                                        {{ factura[1] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Número de servicios:</strong>
+                                        {{ factura[2] }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Precio por sensor:</strong>
+                                        ${{ "{:,.2f}".format(factura[3]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>IVA:</strong>
+                                        ${{ "{:,.2f}".format(factura[4]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Saldo pendiente:</strong>
+                                        ${{ "{:,.2f}".format(factura[5]|float) }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Fecha:</strong>
+                                        {{ factura[6] }}
+                                    </p>
 
                                     <span class="status-label status-paid">
                                         ✓ PAGADA COMPLETAMENTE
@@ -630,6 +1151,7 @@
                                 </div>
 
                             {% endfor %}
+
 
                         {% else %}
 
@@ -646,11 +1168,13 @@
 
                         {% endif %}
 
+
                     {% elif cliente is defined %}
 
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ No existe un cliente registrado con ese NIT.
                         </div>
+
 
                     {% elif mensaje is defined and mensaje %}
 
@@ -664,11 +1188,17 @@
 
             </section>
 
+
         </div>
 
+
+
         <footer class="footer">
-            Sistema de Facturación de Sensores · 2026
+
+            ARSA TECHNOLOGY · SISTEMA DE FACTURACIÓN INDUSTRIAL · 2026
+
         </footer>
+
 
     </main>
 

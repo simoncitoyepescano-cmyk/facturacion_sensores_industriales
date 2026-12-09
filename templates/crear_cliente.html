@@ -5,52 +5,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar Cliente | Facturación</title>
+
+    <title>Clientes | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
-        .admin-feedback {
-            margin-top: 25px;
-            padding: 18px 22px;
-            border-radius: 10px;
+
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
             font-size: 16px;
-            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
             line-height: 1.5;
-            text-align: center;
+        }
+
+
+        /* ==========================================
+           ENCABEZADO DE PÁGINA
+        ========================================== */
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 13px;
+            color: #a51020;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: #b51222;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            max-width: 650px;
+        }
+
+
+        /* ==========================================
+           TARJETAS DE CLIENTES
+        ========================================== */
+
+        .client-card {
+            max-width: 900px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .client-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .client-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 23px;
+        }
+
+        .client-card-heading h2 {
+            margin-bottom: 5px;
+        }
+
+        .client-card-heading p {
+            color: #85858d;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+
+        /* ==========================================
+           ETIQUETAS DE SECCIÓN
+        ========================================== */
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .delete-card .client-card-icon {
+            background: #f2f2f3;
+            color: #38383d;
+        }
+
+        .delete-card .section-label {
+            background: #f1f1f3;
+            color: #55555c;
+        }
+
+
+        /* ==========================================
+           FORMULARIOS
+        ========================================== */
+
+        .client-card form {
+            margin-top: 5px;
+        }
+
+        .client-card .form-group {
+            max-width: 650px;
+        }
+
+        .client-card input {
+            min-height: 49px;
+        }
+
+        .client-card button {
+            min-width: 190px;
+        }
+
+
+        /* ==========================================
+           BOTÓN DE ELIMINACIÓN
+        ========================================== */
+
+        .delete-card button {
+            background: linear-gradient(115deg, #333337, #171719);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.13);
+        }
+
+        .delete-card button:hover {
+            background: #a51020;
+            box-shadow: 0 8px 20px rgba(181, 18, 34, 0.22);
+        }
+
+
+        /* ==========================================
+           MENSAJES
+        ========================================== */
+
+        .admin-feedback {
+            margin-top: 22px;
+            padding: 17px 20px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.6;
+            text-align: left;
             border: 1px solid;
         }
 
         .admin-feedback-success {
-            background-color: #e8f7ed;
-            color: #176b35;
-            border-color: #91d5a5;
+            background: #eaf8ef;
+            color: #176b3d;
+            border-color: #b9e6ca;
         }
 
         .admin-feedback-error {
-            background-color: #fdecec;
-            color: #a12626;
-            border-color: #efaaaa;
+            background: #fff0f1;
+            color: #a12632;
+            border-color: #f0c0c5;
         }
+
+
+        /* ==========================================
+           SEPARADOR
+        ========================================== */
+
+        .section-divider {
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 28px 0;
+            color: #999ba3;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .section-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #dedfe3;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .client-card-heading {
+                align-items: flex-start;
+            }
+
+            .client-card-icon {
+                width: 42px;
+                min-width: 42px;
+                height: 42px;
+            }
+
+            .client-card button {
+                width: 100%;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+
+    <!-- ==========================================
+         MENÚ LATERAL ARSA
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
+
 
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
+
         <nav class="menu">
+
             <a href="/" class="active">
                 <span class="menu-icon">👤</span>
                 Registrar cliente
@@ -85,129 +363,249 @@
                 <span class="menu-icon">⚙️</span>
                 Administración
             </a>
+
         </nav>
 
+
         <div class="sidebar-bottom">
-            Sistema de Facturación<br>
-            Versión 1.0
+
+            <strong>ARSA TECHNOLOGY</strong><br>
+
+            Sistema de gestión empresarial<br>
+
+            <span>Versión 1.0 · 2026</span>
+
         </div>
 
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
     <main class="main">
 
+
         <header class="topbar">
-            <p>Menú principal / Clientes</p>
+
+            <p>ARSA / Operaciones / Gestión de clientes</p>
+
             <div class="user">A</div>
+
         </header>
+
+
 
         <div class="container">
 
+
             <div class="header">
-                <h1>Registro de clientes</h1>
-                <p>Registra nuevos clientes en el sistema de facturación.</p>
+
+                <div class="page-eyebrow">
+                    MÓDULO DE CLIENTES
+                </div>
+
+                <h1>Gestión de clientes</h1>
+
+                <p>
+                    Administra la información de tus clientes desde
+                    una plataforma centralizada, organizada y segura.
+                </p>
+
             </div>
 
 
-            <!-- REGISTRAR CLIENTE -->
-            <section class="card">
 
-                <h2>Registrar cliente</h2>
+            <!-- ==========================================
+                 REGISTRAR CLIENTE
+            ========================================== -->
 
-                <p class="card-description">
-                    Ingresa los datos básicos del cliente.
-                </p>
+            <section class="card client-card">
+
+                <div class="client-card-heading">
+
+                    <div class="client-card-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <div class="section-label">
+                            NUEVO REGISTRO
+                        </div>
+
+                        <h2>Registrar cliente</h2>
+
+                        <p>
+                            Incorpora un nuevo cliente a la base de datos.
+                        </p>
+
+                    </div>
+
+                </div>
+
 
                 <form action="/guardar_cliente" method="POST">
 
                     <div class="form-group">
-                        <label for="nit">NIT del cliente</label>
+
+                        <label for="nit">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
                             id="nit"
                             name="nit"
-                            placeholder="Ingrese el NIT"
+                            placeholder="Ej. 900123456"
                             required>
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="nombre_cliente">Nombre del cliente</label>
+
+                        <label for="nombre_cliente">
+                            Nombre del cliente
+                        </label>
 
                         <input
                             type="text"
                             id="nombre_cliente"
                             name="nombre_cliente"
-                            placeholder="Ingrese el nombre del cliente"
+                            placeholder="Ingrese la razón social o nombre"
                             required>
+
                     </div>
 
-                    <button type="submit">Guardar cliente</button>
+
+                    <button type="submit">
+                        + Guardar cliente
+                    </button>
 
                 </form>
 
+
+                <!-- MENSAJE DE REGISTRO -->
+
                 {% if mensaje is defined and mensaje %}
+
                     {% if estado == "exito" %}
+
                         <div class="admin-feedback admin-feedback-success">
                             ✓ {{ mensaje }}
                         </div>
+
                     {% else %}
+
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje }}
                         </div>
+
                     {% endif %}
+
                 {% endif %}
 
             </section>
 
 
-            <!-- ELIMINAR CLIENTE -->
-            <section class="card" style="margin-top: 30px;">
 
-                <h2>Eliminar cliente</h2>
+            <div class="section-divider">
+                ADMINISTRACIÓN DE REGISTROS
+            </div>
 
-                <p class="card-description">
-                    Elimina un cliente utilizando su NIT.
-                </p>
+
+
+            <!-- ==========================================
+                 ELIMINAR CLIENTE
+            ========================================== -->
+
+            <section class="card client-card delete-card"
+                     style="margin-top: 0;">
+
+                <div class="client-card-heading">
+
+                    <div class="client-card-icon">
+                        🗑️
+                    </div>
+
+                    <div>
+
+                        <div class="section-label">
+                            GESTIÓN DE DATOS
+                        </div>
+
+                        <h2>Eliminar cliente</h2>
+
+                        <p>
+                            Elimina un cliente utilizando su NIT registrado.
+                        </p>
+
+                    </div>
+
+                </div>
+
 
                 <form action="/eliminar_cliente" method="POST">
 
                     <div class="form-group">
-                        <label for="nit_eliminar">NIT del cliente</label>
+
+                        <label for="nit_eliminar">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
                             id="nit_eliminar"
                             name="nit"
-                            placeholder="Ingrese el NIT"
+                            placeholder="Ingrese el NIT del cliente"
                             required>
+
                     </div>
 
-                    <button type="submit">Eliminar cliente</button>
+
+                    <button type="submit">
+                        Eliminar cliente
+                    </button>
 
                 </form>
 
+
+                <!-- MENSAJE DE ELIMINACIÓN -->
+
                 {% if mensaje_eliminar is defined and mensaje_eliminar %}
+
                     {% if estado_eliminar == "exito" %}
+
                         <div class="admin-feedback admin-feedback-success">
-                            ✓ Cliente eliminado correctamente.
+                            ✓ {{ mensaje_eliminar }}
                         </div>
+
                     {% else %}
+
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje_eliminar }}
                         </div>
+
                     {% endif %}
+
                 {% endif %}
 
             </section>
 
+
         </div>
 
+
+
         <footer class="footer">
-            Sistema de Facturación de Sensores · 2026
+
+            ARSA TECHNOLOGY · SISTEMA DE FACTURACIÓN INDUSTRIAL · 2026
+
         </footer>
+
 
     </main>
 

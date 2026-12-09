@@ -5,50 +5,272 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar Factura | Facturación</title>
+
+    <title>Registrar Factura | ARSA Technology</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
 
     <style>
+
+        /* ==========================================
+           IDENTIDAD VISUAL ARSA - BARRA LATERAL
+        ========================================== */
+
+        .sidebar .brand {
+            padding: 5px 5px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar .brand-logo {
+            width: 100%;
+            height: 145px;
+            padding: 10px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+        }
+
+        .sidebar .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .brand h2 {
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .sidebar .brand span {
+            display: block;
+            font-size: 11px;
+            color: #b7b7bd;
+            line-height: 1.5;
+        }
+
+
+        /* ==========================================
+           ENCABEZADO
+        ========================================== */
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 13px;
+            color: #a51020;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 3px;
+            border-radius: 5px;
+            background: #b51222;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            max-width: 650px;
+        }
+
+
+        /* ==========================================
+           TARJETA DE FACTURACIÓN
+        ========================================== */
+
+        .invoice-card {
+            max-width: 900px;
+            overflow: hidden;
+        }
+
+        .invoice-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .invoice-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 23px;
+        }
+
+        .invoice-card-heading h2 {
+            margin-bottom: 5px;
+        }
+
+        .invoice-card-heading p {
+            color: #85858d;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #fff0f1;
+            color: #a51020;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+
+        /* ==========================================
+           FORMULARIO
+        ========================================== */
+
+        .invoice-card form {
+            margin-top: 5px;
+        }
+
+        .invoice-card .form-group {
+            max-width: 650px;
+        }
+
+        .invoice-card input {
+            min-height: 49px;
+        }
+
+        .invoice-card button {
+            min-width: 210px;
+        }
+
+
+        /* ==========================================
+           MENSAJES DEL SISTEMA
+        ========================================== */
+
         .admin-feedback {
             margin-top: 25px;
             padding: 18px 22px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.5;
-            text-align: center;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 650;
+            line-height: 1.6;
+            text-align: left;
             border: 1px solid;
         }
 
         .admin-feedback-success {
-            background-color: #e8f7ed;
-            color: #176b35;
-            border-color: #91d5a5;
+            background: #eaf8ef;
+            color: #176b3d;
+            border-color: #b9e6ca;
         }
 
         .admin-feedback-error {
-            background-color: #fdecec;
-            color: #a12626;
-            border-color: #efaaaa;
+            background: #fff0f1;
+            color: #a12632;
+            border-color: #f0c0c5;
         }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 650px) {
+
+            .sidebar .brand-logo {
+                width: 175px;
+                height: 105px;
+                margin-left: 0;
+            }
+
+            .sidebar .brand-logo img {
+                max-height: 100%;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .invoice-card-heading {
+                align-items: flex-start;
+            }
+
+            .invoice-card-icon {
+                width: 42px;
+                min-width: 42px;
+                height: 42px;
+            }
+
+            .invoice-card button {
+                width: 100%;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
 <div class="layout">
 
-    <!-- BARRA LATERAL -->
+
+    <!-- ==========================================
+         MENÚ LATERAL ARSA
+    ========================================== -->
+
     <aside class="sidebar">
 
         <div class="brand">
-            <h2>Facturación</h2>
+
+            <div class="brand-logo">
+
+                <img
+                    src="{{ url_for('static', filename='img/logo-arsa.webp.jpeg') }}"
+                    alt="Logo oficial ARSA">
+
+            </div>
+
+            <h2>ARSA TECHNOLOGY</h2>
+
             <span>Sistema de gestión de sensores</span>
+
         </div>
 
+
         <p class="menu-title">MENÚ PRINCIPAL</p>
+
 
         <nav class="menu">
 
@@ -89,44 +311,100 @@
 
         </nav>
 
+
         <div class="sidebar-bottom">
-            Sistema de Facturación<br>
-            Versión 1.0
+
+            <strong>ARSA TECHNOLOGY</strong><br>
+
+            Sistema de gestión empresarial<br>
+
+            <span>Versión 1.0 · 2026</span>
+
         </div>
 
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
     <main class="main">
 
+
         <header class="topbar">
-            <p>Panel de administración / Facturación</p>
+
+            <p>ARSA / Operaciones / Registro de facturas</p>
+
             <div class="user">A</div>
+
         </header>
+
+
 
         <div class="container">
 
+
+            <!-- ENCABEZADO -->
+
             <div class="header">
+
+                <div class="page-eyebrow">
+                    MÓDULO DE FACTURACIÓN
+                </div>
+
                 <h1>Registro de facturas</h1>
-                <p>Registra nuevas facturas para los clientes existentes.</p>
+
+                <p>
+                    Registra nuevas facturas para los clientes existentes
+                    y administra los servicios de sensores industriales.
+                </p>
+
             </div>
 
 
-            <!-- FORMULARIO DE FACTURA -->
-            <section class="card">
 
-                <h2>Registrar factura</h2>
+            <!-- ==========================================
+                 FORMULARIO DE FACTURA
+            ========================================== -->
 
-                <p class="card-description">
-                    Ingresa el NIT del cliente y los datos de los servicios.
-                </p>
+            <section class="card invoice-card">
+
+
+                <div class="invoice-card-heading">
+
+                    <div class="invoice-card-icon">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <div class="section-label">
+                            NUEVA FACTURA
+                        </div>
+
+                        <h2>Registrar factura</h2>
+
+                        <p>
+                            Ingresa el NIT del cliente y los datos
+                            correspondientes a los servicios.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
 
                 <form action="/guardar_factura" method="POST">
 
+
                     <div class="form-group">
 
-                        <label for="nit">NIT del cliente</label>
+                        <label for="nit">
+                            NIT del cliente
+                        </label>
 
                         <input
                             type="text"
@@ -136,6 +414,7 @@
                             required>
 
                     </div>
+
 
 
                     <div class="form-group">
@@ -153,6 +432,7 @@
                             required>
 
                     </div>
+
 
 
                     <div class="form-group">
@@ -173,35 +453,52 @@
                     </div>
 
 
+
                     <button type="submit">
-                        Registrar factura
+                        📄 Registrar factura
                     </button>
+
 
                 </form>
 
 
-                <!-- MENSAJES DE RESULTADO -->
+
+                <!-- ==========================================
+                     MENSAJES DEL SISTEMA
+                ========================================== -->
+
                 {% if mensaje is defined and mensaje %}
 
                     {% if estado == "exito" %}
+
                         <div class="admin-feedback admin-feedback-success">
                             ✓ {{ mensaje }}
                         </div>
+
                     {% else %}
+
                         <div class="admin-feedback admin-feedback-error">
                             ⚠ {{ mensaje }}
                         </div>
+
                     {% endif %}
 
                 {% endif %}
 
+
             </section>
+
 
         </div>
 
+
+
         <footer class="footer">
-            Sistema de Facturación de Sensores · 2026
+
+            ARSA TECHNOLOGY · SISTEMA DE FACTURACIÓN INDUSTRIAL · 2026
+
         </footer>
+
 
     </main>
 
