@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Registrar Factura | Facturación</title>
 
     <link rel="stylesheet"
@@ -28,14 +27,10 @@
 
         <nav class="menu">
             <a href="/">Registrar cliente</a>
-
-            <a href="/formulario_buscar_cliente">
-                Buscar cliente
-            </a>
-
-            <a href="/formulario_factura" class="active">
-                Registrar factura
-            </a>
+            <a href="/formulario_buscar_cliente">Buscar cliente</a>
+            <a href="/formulario_factura" class="active">Registrar factura</a>
+            <a href="/formulario_buscar_facturas">Buscar facturas</a>
+            <a href="/formulario_abono">Registrar abono</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -54,80 +49,70 @@
             <div class="user">A</div>
         </header>
 
-
         <div class="container">
 
-            <!-- ENCABEZADO -->
             <div class="header">
-
                 <h1>Registro de facturas</h1>
-
-                <p>
-                    Registra los servicios de sensores asociados a un cliente.
-                </p>
-
+                <p>Registra nuevas facturas para los clientes existentes.</p>
             </div>
 
 
             <!-- FORMULARIO DE FACTURA -->
             <section class="card">
 
-                <h2>Información de la factura</h2>
+                <h2>Registrar factura</h2>
 
                 <p class="card-description">
-                    Completa los siguientes campos para registrar una nueva factura.
+                    Ingresa el NIT del cliente y los datos de los servicios.
                 </p>
 
                 <form action="/guardar_factura" method="POST">
 
-                    <div class="form-grid">
+                    <div class="form-group">
 
-                        <!-- NIT -->
-                        <div class="form-group">
+                        <label for="nit">NIT del cliente</label>
 
-                            <label>NIT del cliente</label>
+                        <input
+                            type="text"
+                            id="nit"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            required>
 
-                            <input
-                                type="text"
-                                name="nit"
-                                placeholder="Ingrese el NIT del cliente"
-                                required
-                            >
-
-                        </div>
+                    </div>
 
 
-                        <!-- NÚMERO DE SERVICIOS -->
-                        <div class="form-group">
+                    <div class="form-group">
 
-                            <label>Número de servicios</label>
+                        <label for="numero_servicios">
+                            Número de servicios
+                        </label>
 
-                            <input
-                                type="number"
-                                name="numero_servicios"
-                                placeholder="Ej. 212"
-                                min="1"
-                                required
-                            >
+                        <input
+                            type="number"
+                            id="numero_servicios"
+                            name="numero_servicios"
+                            min="1"
+                            placeholder="Ingrese la cantidad de servicios"
+                            required>
 
-                        </div>
+                    </div>
 
 
-                        <!-- PRECIO POR SENSOR -->
-                        <div class="form-group">
+                    <div class="form-group">
 
-                            <label>Precio por sensor</label>
+                        <label for="precio_sensor">
+                            Precio de cada sensor
+                        </label>
 
-                            <input
-                                type="number"
-                                name="precio_sensor"
-                                placeholder="Ej. 1000"
-                                min="0.01"
-                                step="0.01"
-                                required
-                            >
-
-                        </div>
+                        <input
+                            type="number"
+                            id="precio_sensor"
+                            name="precio_sensor"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Ingrese el precio por sensor"
+                            required>
 
                     </div>
 
@@ -138,12 +123,20 @@
 
                 </form>
 
+
+                <!-- MENSAJES -->
+                {% if mensaje is defined and mensaje %}
+
+                <div class="resultado">
+                    {{ mensaje }}
+                </div>
+
+                {% endif %}
+
             </section>
 
         </div>
 
-
-        <!-- PIE DE PÁGINA -->
         <footer class="footer">
             Sistema de Facturación de Sensores · 2026
         </footer>

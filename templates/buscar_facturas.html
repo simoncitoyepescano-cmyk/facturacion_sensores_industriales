@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Buscar Facturas | Facturación</title>
 
     <link rel="stylesheet"
@@ -16,10 +15,7 @@
 
 <div class="layout">
 
-    <!-- =====================================
-         BARRA LATERAL
-    ====================================== -->
-
+    <!-- BARRA LATERAL -->
     <aside class="sidebar">
 
         <div class="brand">
@@ -30,23 +26,11 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-
-            <a href="/">
-                Registrar cliente
-            </a>
-
-            <a href="/formulario_buscar_cliente">
-                Buscar cliente
-            </a>
-
-            <a href="/formulario_factura">
-                Registrar factura
-            </a>
-
-            <a href="/formulario_buscar_facturas" class="active">
-                Buscar facturas
-            </a>
-
+            <a href="/">Registrar cliente</a>
+            <a href="/formulario_buscar_cliente">Buscar cliente</a>
+            <a href="/formulario_factura">Registrar factura</a>
+            <a href="/formulario_buscar_facturas" class="active">Buscar facturas</a>
+            <a href="/formulario_abono">Registrar abono</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -57,78 +41,54 @@
     </aside>
 
 
-    <!-- =====================================
-         CONTENIDO PRINCIPAL
-    ====================================== -->
-
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="main">
 
         <header class="topbar">
-
             <p>Panel de administración / Consultas</p>
-
             <div class="user">A</div>
-
         </header>
-
 
         <div class="container">
 
-
-            <!-- ENCABEZADO -->
-
             <div class="header">
-
                 <h1>Consulta de facturas</h1>
-
-                <p>
-                    Consulta las facturas y los valores facturados
-                    a tus clientes.
-                </p>
-
+                <p>Consulta las facturas y los valores registrados a tus clientes.</p>
             </div>
 
 
-            <!-- =====================================
-                 1. BUSCAR FACTURAS POR NIT
-            ====================================== -->
+            <!-- ==================================
+                 BUSCAR FACTURAS POR NIT
+            =================================== -->
 
             <section class="card">
 
                 <h2>Buscar facturas por NIT</h2>
 
                 <p class="card-description">
-                    Introduce el NIT del cliente para consultar
-                    todas sus facturas registradas.
+                    Consulta todas las facturas asociadas a un cliente.
                 </p>
 
                 <form action="/buscar_facturas" method="GET">
 
                     <div class="form-group">
 
-                        <label for="nit_busqueda">
-                            NIT del cliente
-                        </label>
+                        <label for="nit_busqueda">NIT del cliente</label>
 
                         <input
                             type="text"
                             id="nit_busqueda"
                             name="nit"
-                            placeholder="Ingrese el NIT del cliente"
+                            placeholder="Ingrese el NIT"
                             value="{{ request.args.get('nit', '') if tipo_consulta is not defined or tipo_consulta == 'nit' else '' }}"
-                            required
-                        >
+                            required>
 
                     </div>
 
-                    <button type="submit">
-                        Buscar facturas
-                    </button>
+                    <button type="submit">Buscar facturas</button>
 
                 </form>
 
-
-                <!-- RESULTADO DEL CLIENTE -->
 
                 {% if tipo_consulta is defined and tipo_consulta == "nit" %}
 
@@ -150,9 +110,6 @@
 
                     </div>
 
-
-                        <!-- FACTURAS DEL CLIENTE -->
-
                         {% if facturas %}
 
                         <div class="resultado">
@@ -166,16 +123,6 @@
                             <p>
                                 <strong>Número de factura:</strong>
                                 {{ factura.numero_factura }}
-                            </p>
-
-                            <p>
-                                <strong>NIT:</strong>
-                                {{ factura.cliente.nit }}
-                            </p>
-
-                            <p>
-                                <strong>Nombre del cliente:</strong>
-                                {{ factura.cliente.nombre_cliente }}
                             </p>
 
                             <p>
@@ -223,21 +170,25 @@
 
                     {% endif %}
 
+                    {% if mensaje is defined and mensaje %}
+                    <div class="error">{{ mensaje }}</div>
+                    {% endif %}
+
                 {% endif %}
 
             </section>
 
 
-            <!-- =====================================
-                 2. BUSCAR FACTURA POR NÚMERO
-            ====================================== -->
+            <!-- ==================================
+                 BUSCAR FACTURA POR NÚMERO
+            =================================== -->
 
             <section class="card" style="margin-top: 30px;">
 
                 <h2>Buscar factura por número</h2>
 
                 <p class="card-description">
-                    Introduce el número de factura que deseas consultar.
+                    Consulta una factura utilizando su número.
                 </p>
 
                 <form action="/buscar_factura_numero" method="GET">
@@ -255,19 +206,14 @@
                             min="1"
                             placeholder="Ingrese el número de factura"
                             value="{{ request.args.get('numero_factura', '') if tipo_consulta is defined and tipo_consulta == 'numero' else '' }}"
-                            required
-                        >
+                            required>
 
                     </div>
 
-                    <button type="submit">
-                        Buscar factura
-                    </button>
+                    <button type="submit">Buscar factura</button>
 
                 </form>
 
-
-                <!-- RESULTADO DE LA BÚSQUEDA -->
 
                 {% if tipo_consulta is defined and tipo_consulta == "numero" %}
 
@@ -276,8 +222,6 @@
                     <div class="resultado">
 
                         <h2>Factura encontrada</h2>
-
-                        <hr>
 
                         <p>
                             <strong>Número de factura:</strong>
@@ -290,7 +234,7 @@
                         </p>
 
                         <p>
-                            <strong>Nombre del cliente:</strong>
+                            <strong>Cliente:</strong>
                             {{ factura_encontrada.cliente.nombre_cliente }}
                         </p>
 
@@ -321,12 +265,10 @@
 
                     </div>
 
-                    {% elif mensaje is defined and mensaje %}
+                    {% endif %}
 
-                    <div class="error">
-                        {{ mensaje }}
-                    </div>
-
+                    {% if mensaje is defined and mensaje %}
+                    <div class="error">{{ mensaje }}</div>
                     {% endif %}
 
                 {% endif %}
@@ -334,26 +276,24 @@
             </section>
 
 
-            <!-- =====================================
-                 3. TOTAL FACTURADO POR CLIENTE
-            ====================================== -->
+            <!-- ==================================
+                 TOTAL POR PAGAR
+            =================================== -->
 
             <section class="card" style="margin-top: 30px;">
 
                 <h2>Total por pagar</h2>
 
                 <p class="card-description">
-                    Calcula la suma de todas las facturas
-                    registradas a nombre de un cliente.
+                    Calcula la suma de todas las facturas registradas
+                    para un cliente.
                 </p>
 
                 <form action="/sumar_facturas_cliente" method="GET">
 
                     <div class="form-group">
 
-                        <label for="nit_total">
-                            NIT del cliente
-                        </label>
+                        <label for="nit_total">NIT del cliente</label>
 
                         <input
                             type="text"
@@ -361,19 +301,16 @@
                             name="nit"
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'total' else '' }}"
-                            required
-                        >
+                            required>
 
                     </div>
 
                     <button type="submit">
-                        Calcular total a pagar
+                        Calcular total por pagar
                     </button>
 
                 </form>
 
-
-                <!-- RESULTADO DEL TOTAL FACTURADO -->
 
                 {% if tipo_consulta is defined and tipo_consulta == "total" %}
 
@@ -396,7 +333,7 @@
                         <hr>
 
                         <h2>
-                            Total facturado:
+                            Total por pagar:
                             ${{ "{:,.2f}".format(total_facturado|float) }}
                         </h2>
 
@@ -418,15 +355,8 @@
 
         </div>
 
-
-        <!-- =====================================
-             PIE DE PÁGINA
-        ====================================== -->
-
         <footer class="footer">
-
             Sistema de Facturación de Sensores · 2026
-
         </footer>
 
     </main>

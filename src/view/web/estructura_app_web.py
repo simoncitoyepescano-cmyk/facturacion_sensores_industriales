@@ -2,7 +2,10 @@
 import sys
 sys.path.append("src")
 
+from decimal import Decimal, InvalidOperation
+
 from flask import Blueprint, render_template, request
+
 from src.model import logica_sensores
 from src.controller.cliente_controller import ClienteController
 
@@ -22,13 +25,11 @@ blueprint = Blueprint(
 # FUNCIONES DE CLIENTES
 # ==========================================
 
-# Mostrar el formulario principal
 @blueprint.route('/')
 def inicio():
     return render_template("crear_cliente.html")
 
 
-# Registrar un cliente
 @blueprint.route('/guardar_cliente', methods=['POST'])
 def guardar_cliente():
 
@@ -46,25 +47,22 @@ def guardar_cliente():
 
         ClienteController.insertar_cliente(cliente)
 
-        return render_template(
-            "crear_cliente.html",
-            mensaje=f"Cliente {nombre} guardado correctamente."
-        )
+        mensaje = "Cliente guardado correctamente."
 
     except Exception as error:
-        return render_template(
-            "crear_cliente.html",
-            mensaje=f"Error al guardar el cliente: {error}"
-        )
+        mensaje = f"Error al guardar el cliente: {error}"
+
+    return render_template(
+        "crear_cliente.html",
+        mensaje=mensaje
+    )
 
 
-# Mostrar el formulario para buscar clientes
 @blueprint.route('/formulario_buscar_cliente')
 def formulario_buscar_cliente():
     return render_template("buscar_cliente.html")
 
 
-# Buscar un cliente por su NIT
 @blueprint.route('/buscar_cliente', methods=['GET'])
 def buscar_cliente():
 
@@ -81,8 +79,7 @@ def buscar_cliente():
 
         return render_template(
             "buscar_cliente.html",
-            cliente=cliente,
-            mensaje=None
+            cliente=cliente
         )
 
     except Exception as error:
@@ -92,7 +89,6 @@ def buscar_cliente():
         )
 
 
-# Eliminar un cliente por su NIT
 @blueprint.route('/eliminar_cliente', methods=['POST'])
 def eliminar_cliente():
 
@@ -119,15 +115,15 @@ def eliminar_cliente():
 # ADMINISTRACIÓN DE TABLAS
 # ==========================================
 
-# Crear las tablas de clientes y facturas
 @blueprint.route('/crear_tablas', methods=['POST'])
 def crear_tablas():
 
     try:
         ClienteController.crear_tabla_clientes()
         ClienteController.crear_tabla_facturas()
+        ClienteController.crear_tabla_abonos()
 
-        mensaje = "Tablas de clientes y facturas creadas correctamente."
+        mensaje = "Tablas de clientes, facturas y abonos creadas correctamente."
 
     except Exception as error:
         mensaje = f"Error al crear las tablas: {error}"
@@ -138,15 +134,15 @@ def crear_tablas():
     )
 
 
-# Eliminar las tablas de facturas y clientes
 @blueprint.route('/eliminar_tablas', methods=['POST'])
 def eliminar_tablas():
 
     try:
+        ClienteController.eliminar_tabla_abonos()
         ClienteController.eliminar_tabla_facturas()
         ClienteController.eliminar_tabla_clientes()
 
-        mensaje = "Tablas de facturas y clientes eliminadas correctamente."
+        mensaje = "Tablas eliminadas correctamente."
 
     except Exception as error:
         mensaje = f"Error al eliminar las tablas: {error}"
@@ -161,7 +157,6 @@ def eliminar_tablas():
 # FUNCIONES DE FACTURAS
 # ==========================================
 
-# Calcular el valor de una factura
 @blueprint.route('/valorfactura')
 def calcular_valor_factura():
 
@@ -175,29 +170,24 @@ def calcular_valor_factura():
             precio_sensor
         )
 
-        return (
-            f"El valor de la factura de {nombre} "
-            f"fue de ${valor_factura}"
-        )
+        return f"El valor de la factura de {nombre} fue de {valor_factura}"
 
     except (ValueError, TypeError):
         return "Error: verifica los valores ingresados.", 400
 
 
-# Mostrar el formulario para registrar facturas
 @blueprint.route('/formulario_factura')
 def formulario_factura():
     return render_template("crear_factura.html")
 
 
-# Registrar una factura
 @blueprint.route('/guardar_factura', methods=['POST'])
 def guardar_factura():
 
     try:
         nit = request.form.get("nit", "").strip()
         numero_servicios = int(request.form.get("numero_servicios"))
-        precio_sensor = float(request.form.get("precio_sensor"))
+        precio_sensor = Decimal(request.form.get("precio_sensor"))
 
         if not nit or numero_servicios <= 0 or precio_sensor <= 0:
             return render_template(
@@ -205,7 +195,6 @@ def guardar_factura():
                 mensaje="Verifica que todos los datos sean válidos."
             )
 
-        # Buscar el cliente mediante su NIT
         cliente = ClienteController.buscar_cliente(nit)
 
         if cliente is None:
@@ -214,19 +203,17 @@ def guardar_factura():
                 mensaje="No existe un cliente registrado con ese NIT."
             )
 
-        # Crear el objeto factura
         factura = logica_sensores.Factura(
             cliente,
             numero_servicios,
             precio_sensor
         )
 
-        # Guardar la factura
         ClienteController.insertar_factura(factura)
 
         mensaje = "Factura registrada correctamente."
 
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, InvalidOperation):
         mensaje = "Error: verifica los valores numéricos ingresados."
 
     except Exception as error:
@@ -242,13 +229,11 @@ def guardar_factura():
 # BUSCAR FACTURAS POR NIT
 # ==========================================
 
-# Mostrar el formulario para buscar facturas
 @blueprint.route('/formulario_buscar_facturas')
 def formulario_buscar_facturas():
     return render_template("buscar_facturas.html")
 
 
-# Buscar todas las facturas de un cliente
 @blueprint.route('/buscar_facturas', methods=['GET'])
 def buscar_facturas():
 
@@ -262,7 +247,6 @@ def buscar_facturas():
         )
 
     try:
-        # Buscar el cliente
         cliente = ClienteController.buscar_cliente(nit)
 
         if cliente is None:
@@ -274,15 +258,13 @@ def buscar_facturas():
                 mensaje="No existe un cliente registrado con ese NIT."
             )
 
-        # Buscar las facturas del cliente
         facturas = ClienteController.listar_facturas_cliente(nit)
 
         return render_template(
             "buscar_facturas.html",
             tipo_consulta="nit",
             cliente=cliente,
-            facturas=facturas,
-            mensaje=None
+            facturas=facturas
         )
 
     except Exception as error:
@@ -316,7 +298,7 @@ def buscar_factura_numero():
             "buscar_facturas.html",
             tipo_consulta="numero",
             factura_encontrada=factura,
-            mensaje=None if factura else "No se encontró una factura con ese número."
+            mensaje=None if factura else "No se encontró la factura."
         )
 
     except (ValueError, TypeError):
@@ -351,7 +333,6 @@ def sumar_facturas_cliente():
         )
 
     try:
-        # Buscar el cliente
         cliente = ClienteController.buscar_cliente(nit)
 
         if cliente is None:
@@ -361,29 +342,75 @@ def sumar_facturas_cliente():
                 mensaje="No existe un cliente registrado con ese NIT."
             )
 
-        # Calcular el total facturado
         total_facturado = ClienteController.sumar_facturas_cliente(nit)
 
-        print("====================================")
-        print("RESULTADO DE LA CONSULTA")
-        print("NIT:", cliente.nit)
-        print("CLIENTE:", cliente.nombre_cliente)
-        print("TOTAL FACTURADO:", total_facturado)
-        print("TIPO DE DATO:", type(total_facturado))
-        print("====================================")
-
-        # Enviar los datos a la plantilla
         return render_template(
             "buscar_facturas.html",
             tipo_consulta="total",
             cliente_total=cliente,
-            total_facturado=total_facturado,
-            mensaje=None
+            total_facturado=total_facturado
         )
 
     except Exception as error:
         return render_template(
             "buscar_facturas.html",
             tipo_consulta="total",
-            mensaje=f"Error al calcular el total facturado: {error}"
+            mensaje=f"Error al calcular el total: {error}"
+        )
+
+
+# ==========================================
+# REGISTRAR ABONOS
+# ==========================================
+
+@blueprint.route('/formulario_abono')
+def formulario_abono():
+    return render_template("crear_abono.html")
+
+
+@blueprint.route('/guardar_abono', methods=['POST'])
+def guardar_abono():
+
+    nit = request.form.get("nit", "").strip()
+    numero_factura = request.form.get("numero_factura", "").strip()
+    valor_abono = request.form.get("valor_abono", "").strip()
+
+    if not nit or not numero_factura or not valor_abono:
+        return render_template(
+            "crear_abono.html",
+            mensaje="Debes completar todos los campos."
+        )
+
+    try:
+        numero_factura = int(numero_factura)
+        valor_abono = Decimal(valor_abono)
+
+        if numero_factura <= 0 or not valor_abono.is_finite():
+            raise ValueError
+
+        nuevo_valor = ClienteController.registrar_abono(
+            nit,
+            numero_factura,
+            valor_abono
+        )
+
+        return render_template(
+            "crear_abono.html",
+            mensaje="Abono registrado correctamente.",
+            nit=nit,
+            numero_factura=numero_factura,
+            valor_abono=valor_abono,
+            nuevo_valor=nuevo_valor
+        )
+
+    except (ValueError, InvalidOperation, TypeError) as error:
+        return render_template(
+            "crear_abono.html",
+            mensaje=str(error) or "Los datos ingresados no son válidos."
+        )
+
+    except Exception as error:
+        return render_template(
+            "crear_abono.html",
+            mensaje=f"Error al registrar el abono: {error}"
         )
