@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Facturación</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .admin-card p,
+        .admin-card li,
+        .admin-card strong {
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.6;
+            color: inherit;
+        }
+
+        .admin-card ul {
+            padding-left: 22px;
+            margin: 15px 0;
+        }
+
+        .admin-card li {
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .admin-card .card-description {
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .admin-card .advertencia {
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 15px;
+        }
+
+        .admin-card .advertencia strong {
+            font-weight: 600;
+        }
+
+        .admin-feedback {
+            margin-top: 25px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid;
+        }
+
+        .admin-feedback-success {
+            background-color: #e8f7ed;
+            color: #176b35;
+            border-color: #91d5a5;
+        }
+
+        .admin-feedback-error {
+            background-color: #fdecec;
+            color: #a12626;
+            border-color: #efaaaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Facturación</h2>
+            <span>Sistema de gestión de sensores</span>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+            <a href="/">
+                <span class="menu-icon">👤</span>
+                Registrar cliente
+            </a>
+
+            <a href="/formulario_buscar_cliente">
+                <span class="menu-icon">🔍</span>
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura">
+                <span class="menu-icon">📄</span>
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas">
+                <span class="menu-icon">📋</span>
+                Buscar facturas
+            </a>
+
+            <a href="/formulario_abono">
+                <span class="menu-icon">💳</span>
+                Registrar abono
+            </a>
+
+            <a href="/formulario_pagar_factura">
+                <span class="menu-icon">💰</span>
+                Pagar factura
+            </a>
+
+            <a href="/administracion" class="active">
+                <span class="menu-icon">⚙️</span>
+                Administración
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Sistema de Facturación<br>
+            Versión 1.0
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="topbar">
+            <p>Menú principal / Administración</p>
+            <div class="user">A</div>
+        </header>
+
+        <div class="container">
+
+            <div class="header">
+                <h1>Administración del sistema</h1>
+
+                <p>
+                    Gestiona la estructura de la base de datos
+                    y las tablas del sistema.
+                </p>
+            </div>
+
+
+            <!-- CREAR TABLAS -->
+            <section class="card admin-card">
+
+                <h2>Crear tablas</h2>
+
+                <p class="card-description">
+                    Crea las tablas necesarias para el funcionamiento
+                    del sistema de facturación.
+                </p>
+
+                <ul>
+                    <li>Clientes</li>
+                    <li>Facturas</li>
+                    <li>Abonos</li>
+                    <li>Pagos</li>
+                </ul>
+
+                <form action="/crear_tablas" method="POST">
+
+                    <button type="submit">
+                        Crear tablas
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- ELIMINAR TABLAS -->
+            <section class="card admin-card" style="margin-top: 30px;">
+
+                <h2>Eliminar tablas</h2>
+
+                <p class="card-description">
+                    Esta operación elimina las tablas y sus registros
+                    de la base de datos.
+                </p>
+
+                <p class="advertencia">
+                    <strong>Advertencia:</strong>
+                    se pueden perder los clientes, facturas,
+                    abonos e historial de pagos.
+                </p>
+
+                <form
+                    action="/eliminar_tablas"
+                    method="POST"
+                    onsubmit="return confirm('¿Estás seguro de eliminar todas las tablas y sus registros? Esta acción no se puede deshacer.');">
+
+                    <button type="submit">
+                        Eliminar tablas
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- MENSAJE FINAL -->
+            {% if mensaje is defined and mensaje %}
+
+                {% if estado == "exito" %}
+
+                    <div class="admin-feedback admin-feedback-success">
+                        ✓ {{ mensaje }}
+                    </div>
+
+                {% else %}
+
+                    <div class="admin-feedback admin-feedback-error">
+                        ⚠ {{ mensaje }}
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        <footer class="footer">
+            Sistema de Facturación de Sensores · 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

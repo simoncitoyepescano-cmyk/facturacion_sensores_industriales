@@ -10,6 +10,145 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .admin-feedback {
+            margin-top: 25px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid;
+        }
+
+        .admin-feedback-error {
+            background: #fff0f0;
+            color: #a12626;
+            border-color: #f0bcbc;
+        }
+
+        .payment-details {
+            margin-top: 25px;
+            padding: 24px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .payment-success-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .success-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .payment-success-header h2 {
+            margin: 0;
+            font-size: 19px;
+            color: #166534;
+        }
+
+        .payment-success-header p {
+            margin: 4px 0 0;
+            color: #4b6b56;
+            font-size: 13px;
+        }
+
+        .payment-info {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .payment-info-item {
+            padding: 15px;
+            background: #ffffff;
+            border: 1px solid #dcfce7;
+            border-radius: 10px;
+        }
+
+        .payment-info-item span {
+            display: block;
+            margin-bottom: 7px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .payment-info-item strong {
+            color: #1e293b;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-amount {
+            margin-top: 14px;
+            padding: 17px;
+            background: #ffffff;
+            border: 1px solid #dcfce7;
+            border-radius: 10px;
+        }
+
+        .payment-amount span {
+            display: block;
+            margin-bottom: 6px;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .payment-amount strong {
+            color: #1d4ed8;
+            font-size: 22px;
+        }
+
+        .payment-balance {
+            margin-top: 20px;
+            padding: 20px;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .payment-balance span {
+            display: block;
+            margin-bottom: 7px;
+            color: #166534;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .payment-balance strong {
+            color: #15803d;
+            font-size: 27px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-info {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-details {
+                padding: 17px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -28,15 +167,40 @@
 
         <nav class="menu">
 
-            <a href="/">Registrar cliente</a>
+            <a href="/">
+                <span class="menu-icon">👤</span>
+                Registrar cliente
+            </a>
 
-            <a href="/formulario_buscar_cliente">Buscar cliente</a>
+            <a href="/formulario_buscar_cliente">
+                <span class="menu-icon">🔍</span>
+                Buscar cliente
+            </a>
 
-            <a href="/formulario_factura">Registrar factura</a>
+            <a href="/formulario_factura">
+                <span class="menu-icon">📄</span>
+                Registrar factura
+            </a>
 
-            <a href="/formulario_buscar_facturas">Buscar facturas</a>
+            <a href="/formulario_buscar_facturas">
+                <span class="menu-icon">📋</span>
+                Buscar facturas
+            </a>
 
-            <a href="/formulario_abono" class="active">Registrar abono</a>
+            <a href="/formulario_abono" class="active">
+                <span class="menu-icon">💳</span>
+                Registrar abono
+            </a>
+
+            <a href="/formulario_pagar_factura">
+                <span class="menu-icon">💰</span>
+                Pagar factura
+            </a>
+
+            <a href="/administracion">
+                <span class="menu-icon">⚙️</span>
+                Administración
+            </a>
 
         </nav>
 
@@ -52,21 +216,19 @@
     <main class="main">
 
         <header class="topbar">
-            <p>Panel de administración / Abonos</p>
+            <p>Panel principal / Abonos</p>
             <div class="user">A</div>
         </header>
 
         <div class="container">
 
             <div class="header">
-
                 <h1>Registrar abono</h1>
 
                 <p>
                     Registra un pago parcial y descuéntalo directamente
                     del valor actual de una factura.
                 </p>
-
             </div>
 
 
@@ -81,7 +243,6 @@
                 <form action="/guardar_abono" method="POST">
 
                     <div class="form-group">
-
                         <label for="nit">NIT del cliente</label>
 
                         <input
@@ -91,12 +252,10 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ nit if nit is defined else '' }}"
                             required>
-
                     </div>
 
 
                     <div class="form-group">
-
                         <label for="numero_factura">
                             Número de factura
                         </label>
@@ -109,12 +268,10 @@
                             placeholder="Ingrese el número de factura"
                             value="{{ numero_factura if numero_factura is defined else '' }}"
                             required>
-
                     </div>
 
 
                     <div class="form-group">
-
                         <label for="valor_abono">
                             Valor del abono
                         </label>
@@ -127,7 +284,6 @@
                             step="0.01"
                             placeholder="Ingrese el valor que desea abonar"
                             required>
-
                     </div>
 
 
@@ -138,41 +294,135 @@
                 </form>
 
 
-                <!-- MENSAJE DEL SISTEMA -->
-
+                <!-- MENSAJES DE ERROR O MENSAJES GENERALES -->
                 {% if mensaje is defined and mensaje %}
 
-                <div class="resultado" style="margin-top: 25px;">
+                    {% if estado != "exito" %}
 
-                    <h2>{{ mensaje }}</h2>
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
 
-                    {% if nuevo_valor is defined %}
+                    {% elif nuevo_valor is not defined and valor_pagado is not defined %}
 
-                    <p>
-                        <strong>NIT del cliente:</strong>
-                        {{ nit }}
-                    </p>
-
-                    <p>
-                        <strong>Número de factura:</strong>
-                        {{ numero_factura }}
-                    </p>
-
-                    <p>
-                        <strong>Abono registrado:</strong>
-                        ${{ "{:,.2f}".format(valor_abono|float) }}
-                    </p>
-
-                    <hr>
-
-                    <h2>
-                        Nuevo valor de la factura:
-                        ${{ "{:,.2f}".format(nuevo_valor|float) }}
-                    </h2>
+                        <div class="admin-feedback">
+                            ✓ {{ mensaje }}
+                        </div>
 
                     {% endif %}
 
-                </div>
+                {% endif %}
+
+
+                <!-- RESUMEN DEL ABONO -->
+                {% if estado == "exito" and nuevo_valor is defined %}
+
+                    <div class="payment-details">
+
+                        <div class="payment-success-header">
+
+                            <div class="success-icon">✓</div>
+
+                            <div>
+                                <h2>Abono registrado correctamente</h2>
+                                <p>La información del abono ha sido guardada.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <div class="payment-info-item">
+                                <span>NIT del cliente</span>
+                                <strong>{{ nit }}</strong>
+                            </div>
+
+                            <div class="payment-info-item">
+                                <span>Número de factura</span>
+                                <strong>{{ numero_factura }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-amount">
+
+                            <span>Valor del abono registrado</span>
+
+                            <strong>
+                                ${{ "{:,.2f}".format(valor_abono|float) }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="payment-balance">
+
+                            <span>Nuevo saldo pendiente</span>
+
+                            <strong>
+                                ${{ "{:,.2f}".format(nuevo_valor|float) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- RESUMEN DEL PAGO TOTAL -->
+                {% if estado == "exito" and valor_pagado is defined %}
+
+                    <div class="payment-details">
+
+                        <div class="payment-success-header">
+
+                            <div class="success-icon">✓</div>
+
+                            <div>
+                                <h2>Pago total registrado correctamente</h2>
+                                <p>La factura ha quedado completamente pagada.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-info">
+
+                            <div class="payment-info-item">
+                                <span>NIT del cliente</span>
+                                <strong>{{ nit }}</strong>
+                            </div>
+
+                            <div class="payment-info-item">
+                                <span>Número de factura</span>
+                                <strong>{{ numero_factura }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-amount">
+
+                            <span>Valor pagado</span>
+
+                            <strong>
+                                ${{ "{:,.2f}".format(valor_pagado|float) }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="payment-balance">
+
+                            <span>Saldo pendiente</span>
+                            <strong>$0.00</strong>
+
+                        </div>
+
+                    </div>
 
                 {% endif %}
 

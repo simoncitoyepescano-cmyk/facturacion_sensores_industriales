@@ -5,10 +5,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Buscar Facturas | Facturación</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .admin-feedback {
+            margin-top: 25px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid;
+        }
+
+        .admin-feedback-success {
+            background-color: #e8f7ed;
+            color: #176b35;
+            border-color: #91d5a5;
+        }
+
+        .admin-feedback-error {
+            background-color: #fdecec;
+            color: #a12626;
+            border-color: #efaaaa;
+        }
+
+        .result-success {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e8f7ed;
+            color: #176b35;
+            border: 1px solid #91d5a5;
+            border-radius: 10px;
+        }
+
+        .result-success h2 {
+            margin-bottom: 15px;
+        }
+
+        .result-success p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .result-success hr {
+            border: none;
+            border-top: 1px solid #b8ddc2;
+            margin: 18px 0;
+        }
+
+        .result-info {
+            margin-top: 20px;
+            padding: 18px 20px;
+            background-color: #f7f9fc;
+            color: #465467;
+            border: 1px solid #dce3ec;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .result-pending {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff7e6;
+            color: #8a5700;
+            border: 1px solid #f0d18b;
+            border-radius: 10px;
+        }
+
+        .result-pending h2 {
+            margin-bottom: 15px;
+        }
+
+        .result-pending p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .result-pending hr {
+            border: none;
+            border-top: 1px solid #ead6a9;
+            margin: 18px 0;
+        }
+
+        .result-paid {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e8f7ed;
+            color: #176b35;
+            border: 1px solid #91d5a5;
+            border-radius: 10px;
+        }
+
+        .result-paid h2 {
+            margin-bottom: 15px;
+        }
+
+        .result-paid p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .result-paid hr {
+            border: none;
+            border-top: 1px solid #b8ddc2;
+            margin: 18px 0;
+        }
+
+        .query-description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background-color: #ffedc2;
+            color: #875600;
+        }
+
+        .status-paid {
+            background-color: #c9f0d4;
+            color: #176b35;
+        }
+
+        .client-information {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+        }
+
+        .client-information h2 {
+            margin-bottom: 15px;
+        }
+
+        .client-information p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,11 +175,42 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-            <a href="/">Registrar cliente</a>
-            <a href="/formulario_buscar_cliente">Buscar cliente</a>
-            <a href="/formulario_factura">Registrar factura</a>
-            <a href="/formulario_buscar_facturas" class="active">Buscar facturas</a>
-            <a href="/formulario_abono">Registrar abono</a>
+
+            <a href="/">
+                <span class="menu-icon">👤</span>
+                Registrar cliente
+            </a>
+
+            <a href="/formulario_buscar_cliente">
+                <span class="menu-icon">🔍</span>
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura">
+                <span class="menu-icon">📄</span>
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas" class="active">
+                <span class="menu-icon">📋</span>
+                Buscar facturas
+            </a>
+
+            <a href="/formulario_abono">
+                <span class="menu-icon">💳</span>
+                Registrar abono
+            </a>
+
+            <a href="/formulario_pagar_factura">
+                <span class="menu-icon">💰</span>
+                Pagar factura
+            </a>
+
+            <a href="/administracion">
+                <span class="menu-icon">⚙️</span>
+                Administración
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -57,10 +237,7 @@
             </div>
 
 
-            <!-- ==================================
-                 BUSCAR FACTURAS POR NIT
-            =================================== -->
-
+            <!-- BUSCAR FACTURAS POR NIT -->
             <section class="card">
 
                 <h2>Buscar facturas por NIT</h2>
@@ -72,7 +249,6 @@
                 <form action="/buscar_facturas" method="GET">
 
                     <div class="form-group">
-
                         <label for="nit_busqueda">NIT del cliente</label>
 
                         <input
@@ -82,96 +258,73 @@
                             placeholder="Ingrese el NIT"
                             value="{{ request.args.get('nit', '') if tipo_consulta is not defined or tipo_consulta == 'nit' else '' }}"
                             required>
-
                     </div>
 
                     <button type="submit">Buscar facturas</button>
 
                 </form>
 
-
                 {% if tipo_consulta is defined and tipo_consulta == "nit" %}
 
                     {% if cliente is defined and cliente %}
 
-                    <div class="resultado">
+                        <div class="result-success">
 
-                        <h2>Información del cliente</h2>
+                            <h2>✓ Información del cliente</h2>
 
-                        <p>
-                            <strong>NIT:</strong>
-                            {{ cliente.nit }}
-                        </p>
+                            <p><strong>NIT:</strong> {{ cliente[0] }}</p>
+                            <p><strong>Nombre:</strong> {{ cliente[1] }}</p>
 
-                        <p>
-                            <strong>Nombre:</strong>
-                            {{ cliente.nombre_cliente }}
-                        </p>
-
-                    </div>
+                        </div>
 
                         {% if facturas %}
 
-                        <div class="resultado">
+                            <div class="result-success">
 
-                            <h2>Facturas registradas</h2>
+                                <h2>✓ Facturas registradas</h2>
 
-                            {% for factura in facturas %}
+                                {% for factura in facturas %}
 
-                            <hr>
+                                    <hr>
 
-                            <p>
-                                <strong>Número de factura:</strong>
-                                {{ factura.numero_factura }}
-                            </p>
+                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
+                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
+                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
+                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
+                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
+                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
+                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
 
-                            <p>
-                                <strong>Número de servicios:</strong>
-                                {{ factura.numero_servicios }}
-                            </p>
+                                    {% if factura[5]|float == 0 %}
+                                        <span class="status-label status-paid">✓ PAGADA</span>
+                                    {% else %}
+                                        <span class="status-label status-pending">PENDIENTE</span>
+                                    {% endif %}
 
-                            <p>
-                                <strong>Precio por sensor:</strong>
-                                ${{ "{:,.2f}".format(factura.precio_sensor|float) }}
-                            </p>
+                                {% endfor %}
 
-                            <p>
-                                <strong>IVA:</strong>
-                                ${{ "{:,.2f}".format(factura.iva|float) }}
-                            </p>
-
-                            <p>
-                                <strong>Valor total:</strong>
-                                ${{ "{:,.2f}".format(factura.valor_total|float) }}
-                            </p>
-
-                            <p>
-                                <strong>Fecha:</strong>
-                                {{ factura.fecha }}
-                            </p>
-
-                            {% endfor %}
-
-                        </div>
+                            </div>
 
                         {% else %}
 
-                        <div class="resultado">
-                            Este cliente no tiene facturas registradas.
-                        </div>
+                            <div class="result-info">
+                                Este cliente no tiene facturas registradas.
+                            </div>
 
                         {% endif %}
 
                     {% elif cliente is defined %}
 
-                    <div class="error">
-                        No existe un cliente registrado con ese NIT.
-                    </div>
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ No existe un cliente registrado con ese NIT.
+                        </div>
 
-                    {% endif %}
+                    {% elif mensaje is defined and mensaje %}
 
-                    {% if mensaje is defined and mensaje %}
-                    <div class="error">{{ mensaje }}</div>
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
+
                     {% endif %}
 
                 {% endif %}
@@ -179,10 +332,7 @@
             </section>
 
 
-            <!-- ==================================
-                 BUSCAR FACTURA POR NÚMERO
-            =================================== -->
-
+            <!-- BUSCAR FACTURA POR NÚMERO -->
             <section class="card" style="margin-top: 30px;">
 
                 <h2>Buscar factura por número</h2>
@@ -194,10 +344,7 @@
                 <form action="/buscar_factura_numero" method="GET">
 
                     <div class="form-group">
-
-                        <label for="numero_factura">
-                            Número de factura
-                        </label>
+                        <label for="numero_factura">Número de factura</label>
 
                         <input
                             type="number"
@@ -207,68 +354,42 @@
                             placeholder="Ingrese el número de factura"
                             value="{{ request.args.get('numero_factura', '') if tipo_consulta is defined and tipo_consulta == 'numero' else '' }}"
                             required>
-
                     </div>
 
                     <button type="submit">Buscar factura</button>
 
                 </form>
 
-
                 {% if tipo_consulta is defined and tipo_consulta == "numero" %}
 
                     {% if factura_encontrada is defined and factura_encontrada %}
 
-                    <div class="resultado">
+                        <div class="result-success">
 
-                        <h2>Factura encontrada</h2>
+                            <h2>✓ Factura encontrada</h2>
 
-                        <p>
-                            <strong>Número de factura:</strong>
-                            {{ factura_encontrada.numero_factura }}
-                        </p>
+                            <p><strong>Número de factura:</strong> {{ factura_encontrada[0] }}</p>
+                            <p><strong>NIT:</strong> {{ factura_encontrada[1] }}</p>
+                            <p><strong>Número de servicios:</strong> {{ factura_encontrada[2] }}</p>
+                            <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura_encontrada[3]|float) }}</p>
+                            <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura_encontrada[4]|float) }}</p>
+                            <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura_encontrada[5]|float) }}</p>
+                            <p><strong>Fecha:</strong> {{ factura_encontrada[6] }}</p>
 
-                        <p>
-                            <strong>NIT:</strong>
-                            {{ factura_encontrada.cliente.nit }}
-                        </p>
+                            {% if factura_encontrada[5]|float == 0 %}
+                                <span class="status-label status-paid">✓ PAGADA</span>
+                            {% else %}
+                                <span class="status-label status-pending">PENDIENTE</span>
+                            {% endif %}
 
-                        <p>
-                            <strong>Cliente:</strong>
-                            {{ factura_encontrada.cliente.nombre_cliente }}
-                        </p>
-
-                        <p>
-                            <strong>Número de servicios:</strong>
-                            {{ factura_encontrada.numero_servicios }}
-                        </p>
-
-                        <p>
-                            <strong>Precio por sensor:</strong>
-                            ${{ "{:,.2f}".format(factura_encontrada.precio_sensor|float) }}
-                        </p>
-
-                        <p>
-                            <strong>IVA:</strong>
-                            ${{ "{:,.2f}".format(factura_encontrada.iva|float) }}
-                        </p>
-
-                        <p>
-                            <strong>Valor total:</strong>
-                            ${{ "{:,.2f}".format(factura_encontrada.valor_total|float) }}
-                        </p>
-
-                        <p>
-                            <strong>Fecha:</strong>
-                            {{ factura_encontrada.fecha }}
-                        </p>
-
-                    </div>
+                        </div>
 
                     {% endif %}
 
                     {% if mensaje is defined and mensaje %}
-                    <div class="error">{{ mensaje }}</div>
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
                     {% endif %}
 
                 {% endif %}
@@ -276,23 +397,19 @@
             </section>
 
 
-            <!-- ==================================
-                 TOTAL POR PAGAR
-            =================================== -->
-
+            <!-- TOTAL POR PAGAR -->
             <section class="card" style="margin-top: 30px;">
 
                 <h2>Total por pagar</h2>
 
                 <p class="card-description">
-                    Calcula la suma de todas las facturas registradas
-                    para un cliente.
+                    Calcula la suma de los saldos pendientes de todas las facturas
+                    registradas para un cliente.
                 </p>
 
                 <form action="/sumar_facturas_cliente" method="GET">
 
                     <div class="form-group">
-
                         <label for="nit_total">NIT del cliente</label>
 
                         <input
@@ -302,50 +419,244 @@
                             placeholder="Ingrese el NIT del cliente"
                             value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'total' else '' }}"
                             required>
-
                     </div>
 
-                    <button type="submit">
-                        Calcular total por pagar
-                    </button>
+                    <button type="submit">Calcular total por pagar</button>
 
                 </form>
-
 
                 {% if tipo_consulta is defined and tipo_consulta == "total" %}
 
                     {% if cliente_total is defined and cliente_total %}
 
-                    <div class="resultado">
+                        <div class="result-success">
 
-                        <h2>Resumen de facturación</h2>
+                            <h2>✓ Resumen de facturación</h2>
 
-                        <p>
-                            <strong>NIT:</strong>
-                            {{ cliente_total.nit }}
-                        </p>
+                            <p><strong>NIT:</strong> {{ cliente_total[0] }}</p>
+                            <p><strong>Nombre del cliente:</strong> {{ cliente_total[1] }}</p>
 
-                        <p>
-                            <strong>Nombre del cliente:</strong>
-                            {{ cliente_total.nombre_cliente }}
-                        </p>
+                            <hr>
 
-                        <hr>
+                            <h2>
+                                Total por pagar:
+                                ${{ "{:,.2f}".format(total_facturado|float) }}
+                            </h2>
 
-                        <h2>
-                            Total por pagar:
-                            ${{ "{:,.2f}".format(total_facturado|float) }}
-                        </h2>
-
-                    </div>
+                        </div>
 
                     {% endif %}
 
                     {% if mensaje is defined and mensaje %}
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
+                    {% endif %}
 
-                    <div class="error">
-                        {{ mensaje }}
+                {% endif %}
+
+            </section>
+
+
+            <!-- FACTURAS PENDIENTES -->
+            <section class="card" style="margin-top: 30px;">
+
+                <h2>Facturas pendientes</h2>
+
+                <p class="query-description">
+                    Consulta las facturas que todavía tienen un saldo por pagar.
+                </p>
+
+                <form action="/facturas_pendientes" method="GET">
+
+                    <div class="form-group">
+                        <label for="nit_pendientes">NIT del cliente</label>
+
+                        <input
+                            type="text"
+                            id="nit_pendientes"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'pendientes' else '' }}"
+                            required>
                     </div>
+
+                    <button type="submit">Consultar pendientes</button>
+
+                </form>
+
+                {% if tipo_consulta is defined and tipo_consulta == "pendientes" %}
+
+                    {% if cliente is defined and cliente %}
+
+                        <div class="result-success client-information">
+
+                            <h2>👤 Información del cliente</h2>
+
+                            <p>
+                                <strong>Cliente:</strong> {{ cliente[1] }}
+                            </p>
+
+                            <p>
+                                <strong>NIT:</strong> {{ cliente[0] }}
+                            </p>
+
+                        </div>
+
+                        {% if facturas %}
+
+                            {% for factura in facturas %}
+
+                                <div class="result-pending">
+
+                                    <h2>Factura pendiente</h2>
+
+                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
+                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
+                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
+                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
+                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
+                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
+                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
+
+                                    <span class="status-label status-pending">
+                                        PENDIENTE DE PAGO
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="result-success" style="text-align: center;">
+
+                                <h2>✓ Sin facturas pendientes</h2>
+
+                                <p>
+                                    Este cliente no tiene facturas pendientes.
+                                    ¡Está al día!
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% elif cliente is defined %}
+
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ No existe un cliente registrado con ese NIT.
+                        </div>
+
+                    {% elif mensaje is defined and mensaje %}
+
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- FACTURAS PAGADAS -->
+            <section class="card" style="margin-top: 30px;">
+
+                <h2>Facturas pagadas</h2>
+
+                <p class="query-description">
+                    Consulta las facturas cuyo saldo pendiente llegó a cero
+                    después de realizar abonos o pagos.
+                </p>
+
+                <form action="/facturas_pagadas" method="GET">
+
+                    <div class="form-group">
+                        <label for="nit_pagadas">NIT del cliente</label>
+
+                        <input
+                            type="text"
+                            id="nit_pagadas"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'pagadas' else '' }}"
+                            required>
+                    </div>
+
+                    <button type="submit">Consultar facturas pagadas</button>
+
+                </form>
+
+                {% if tipo_consulta is defined and tipo_consulta == "pagadas" %}
+
+                    {% if cliente is defined and cliente %}
+
+                        <div class="result-success client-information">
+
+                            <h2>👤 Información del cliente</h2>
+
+                            <p>
+                                <strong>Cliente:</strong> {{ cliente[1] }}
+                            </p>
+
+                            <p>
+                                <strong>NIT:</strong> {{ cliente[0] }}
+                            </p>
+
+                        </div>
+
+                        {% if facturas %}
+
+                            {% for factura in facturas %}
+
+                                <div class="result-paid">
+
+                                    <h2>✓ Factura pagada</h2>
+
+                                    <p><strong>Número de factura:</strong> {{ factura[0] }}</p>
+                                    <p><strong>NIT:</strong> {{ factura[1] }}</p>
+                                    <p><strong>Número de servicios:</strong> {{ factura[2] }}</p>
+                                    <p><strong>Precio por sensor:</strong> ${{ "{:,.2f}".format(factura[3]|float) }}</p>
+                                    <p><strong>IVA:</strong> ${{ "{:,.2f}".format(factura[4]|float) }}</p>
+                                    <p><strong>Saldo pendiente:</strong> ${{ "{:,.2f}".format(factura[5]|float) }}</p>
+                                    <p><strong>Fecha:</strong> {{ factura[6] }}</p>
+
+                                    <span class="status-label status-paid">
+                                        ✓ PAGADA COMPLETAMENTE
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="result-success" style="text-align: center;">
+
+                                <h2>✓ Sin facturas pagadas</h2>
+
+                                <p>
+                                    Este cliente todavía no tiene facturas
+                                    completamente pagadas.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% elif cliente is defined %}
+
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ No existe un cliente registrado con ese NIT.
+                        </div>
+
+                    {% elif mensaje is defined and mensaje %}
+
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
 
                     {% endif %}
 

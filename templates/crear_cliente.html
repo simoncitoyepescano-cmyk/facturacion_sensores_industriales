@@ -9,6 +9,31 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .admin-feedback {
+            margin-top: 25px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid;
+        }
+
+        .admin-feedback-success {
+            background-color: #e8f7ed;
+            color: #176b35;
+            border-color: #91d5a5;
+        }
+
+        .admin-feedback-error {
+            background-color: #fdecec;
+            color: #a12626;
+            border-color: #efaaaa;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,11 +51,40 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-            <a href="/" class="active">Registrar cliente</a>
-            <a href="/formulario_buscar_cliente">Buscar cliente</a>
-            <a href="/formulario_factura">Registrar factura</a>
-            <a href="/formulario_buscar_facturas">Buscar facturas</a>
-            <a href="/formulario_abono">Registrar abono</a>
+            <a href="/" class="active">
+                <span class="menu-icon">👤</span>
+                Registrar cliente
+            </a>
+
+            <a href="/formulario_buscar_cliente">
+                <span class="menu-icon">🔍</span>
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura">
+                <span class="menu-icon">📄</span>
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas">
+                <span class="menu-icon">📋</span>
+                Buscar facturas
+            </a>
+
+            <a href="/formulario_abono">
+                <span class="menu-icon">💳</span>
+                Registrar abono
+            </a>
+
+            <a href="/formulario_pagar_factura">
+                <span class="menu-icon">💰</span>
+                Pagar factura
+            </a>
+
+            <a href="/administracion">
+                <span class="menu-icon">⚙️</span>
+                Administración
+            </a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -45,7 +99,7 @@
     <main class="main">
 
         <header class="topbar">
-            <p>Panel de administración / Clientes</p>
+            <p>Menú principal / Clientes</p>
             <div class="user">A</div>
         </header>
 
@@ -70,6 +124,7 @@
 
                     <div class="form-group">
                         <label for="nit">NIT del cliente</label>
+
                         <input
                             type="text"
                             id="nit"
@@ -80,6 +135,7 @@
 
                     <div class="form-group">
                         <label for="nombre_cliente">Nombre del cliente</label>
+
                         <input
                             type="text"
                             id="nombre_cliente"
@@ -93,9 +149,15 @@
                 </form>
 
                 {% if mensaje is defined and mensaje %}
-                <div class="resultado">
-                    {{ mensaje }}
-                </div>
+                    {% if estado == "exito" %}
+                        <div class="admin-feedback admin-feedback-success">
+                            ✓ {{ mensaje }}
+                        </div>
+                    {% else %}
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
+                    {% endif %}
                 {% endif %}
 
             </section>
@@ -114,6 +176,7 @@
 
                     <div class="form-group">
                         <label for="nit_eliminar">NIT del cliente</label>
+
                         <input
                             type="text"
                             id="nit_eliminar"
@@ -126,29 +189,17 @@
 
                 </form>
 
-            </section>
-
-
-            <!-- ADMINISTRACIÓN DE TABLAS -->
-            <section class="card" style="margin-top: 30px;">
-
-                <h2>Administración de tablas</h2>
-
-                <p class="card-description">
-                    Administra las tablas de clientes, facturas y abonos
-                    de la base de datos.
-                </p>
-
-                <form action="/crear_tablas" method="POST">
-                    <button type="submit">Crear tablas</button>
-                </form>
-
-                <br>
-
-                <form action="/eliminar_tablas" method="POST"
-                      onsubmit="return confirm('¿Estás seguro de eliminar las tablas de clientes, facturas y abonos? Esta acción eliminará todos sus registros.');">
-                    <button type="submit">Eliminar tablas</button>
-                </form>
+                {% if mensaje_eliminar is defined and mensaje_eliminar %}
+                    {% if estado_eliminar == "exito" %}
+                        <div class="admin-feedback admin-feedback-success">
+                            ✓ Cliente eliminado correctamente.
+                        </div>
+                    {% else %}
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje_eliminar }}
+                        </div>
+                    {% endif %}
+                {% endif %}
 
             </section>
 

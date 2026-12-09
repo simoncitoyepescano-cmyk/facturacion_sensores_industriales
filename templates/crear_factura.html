@@ -9,6 +9,31 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .admin-feedback {
+            margin-top: 25px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid;
+        }
+
+        .admin-feedback-success {
+            background-color: #e8f7ed;
+            color: #176b35;
+            border-color: #91d5a5;
+        }
+
+        .admin-feedback-error {
+            background-color: #fdecec;
+            color: #a12626;
+            border-color: #efaaaa;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,11 +51,42 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-            <a href="/">Registrar cliente</a>
-            <a href="/formulario_buscar_cliente">Buscar cliente</a>
-            <a href="/formulario_factura" class="active">Registrar factura</a>
-            <a href="/formulario_buscar_facturas">Buscar facturas</a>
-            <a href="/formulario_abono">Registrar abono</a>
+
+            <a href="/">
+                <span class="menu-icon">👤</span>
+                Registrar cliente
+            </a>
+
+            <a href="/formulario_buscar_cliente">
+                <span class="menu-icon">🔍</span>
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura" class="active">
+                <span class="menu-icon">📄</span>
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas">
+                <span class="menu-icon">📋</span>
+                Buscar facturas
+            </a>
+
+            <a href="/formulario_abono">
+                <span class="menu-icon">💳</span>
+                Registrar abono
+            </a>
+
+            <a href="/formulario_pagar_factura">
+                <span class="menu-icon">💰</span>
+                Pagar factura
+            </a>
+
+            <a href="/administracion">
+                <span class="menu-icon">⚙️</span>
+                Administración
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -124,12 +180,18 @@
                 </form>
 
 
-                <!-- MENSAJES -->
+                <!-- MENSAJES DE RESULTADO -->
                 {% if mensaje is defined and mensaje %}
 
-                <div class="resultado">
-                    {{ mensaje }}
-                </div>
+                    {% if estado == "exito" %}
+                        <div class="admin-feedback admin-feedback-success">
+                            ✓ {{ mensaje }}
+                        </div>
+                    {% else %}
+                        <div class="admin-feedback admin-feedback-error">
+                            ⚠ {{ mensaje }}
+                        </div>
+                    {% endif %}
 
                 {% endif %}
 

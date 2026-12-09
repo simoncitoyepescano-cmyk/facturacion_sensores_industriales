@@ -22,7 +22,7 @@ class ClienteController:
         )
 
     # ==========================================
-    # CREAR TABLA CLIENTES
+    # CREAR TABLAS
     # ==========================================
 
     @staticmethod
@@ -47,7 +47,7 @@ class ClienteController:
         except Exception as error:
             if conexion:
                 conexion.rollback()
-            print("Error creando tabla clientes:", error)
+            print("Error creando clientes:", error)
             raise
 
         finally:
@@ -55,10 +55,6 @@ class ClienteController:
                 cursor.close()
             if conexion:
                 conexion.close()
-
-    # ==========================================
-    # CREAR TABLA FACTURAS
-    # ==========================================
 
     @staticmethod
     def crear_tabla_facturas():
@@ -78,9 +74,7 @@ class ClienteController:
                     iva NUMERIC(12,2) NOT NULL,
                     valor_total NUMERIC(12,2) NOT NULL,
                     fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-                    FOREIGN KEY (nit)
-                        REFERENCES clientes(nit)
+                    FOREIGN KEY (nit) REFERENCES clientes(nit)
                 );
             """)
 
@@ -90,7 +84,7 @@ class ClienteController:
         except Exception as error:
             if conexion:
                 conexion.rollback()
-            print("Error creando tabla facturas:", error)
+            print("Error creando facturas:", error)
             raise
 
         finally:
@@ -98,10 +92,6 @@ class ClienteController:
                 cursor.close()
             if conexion:
                 conexion.close()
-
-    # ==========================================
-    # CREAR TABLA ABONOS
-    # ==========================================
 
     @staticmethod
     def crear_tabla_abonos():
@@ -136,7 +126,49 @@ class ClienteController:
         except Exception as error:
             if conexion:
                 conexion.rollback()
-            print("Error creando tabla abonos:", error)
+            print("Error creando abonos:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    @staticmethod
+    def crear_tabla_pagos():
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS pagos (
+                    numero_factura INTEGER NOT NULL,
+                    nit VARCHAR(30) NOT NULL,
+                    valor_original NUMERIC(12,2) NOT NULL,
+                    valor_pago NUMERIC(12,2) NOT NULL
+                        CHECK (valor_pago > 0),
+                    valor_con_pago NUMERIC(12,2) NOT NULL,
+                    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                    FOREIGN KEY (numero_factura)
+                        REFERENCES facturas(numero_factura),
+
+                    FOREIGN KEY (nit)
+                        REFERENCES clientes(nit)
+                );
+            """)
+
+            conexion.commit()
+            print("Tabla pagos creada correctamente.")
+
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+            print("Error creando pagos:", error)
             raise
 
         finally:
@@ -148,6 +180,32 @@ class ClienteController:
     # ==========================================
     # ELIMINAR TABLAS
     # ==========================================
+
+    @staticmethod
+    def eliminar_tabla_pagos():
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("DROP TABLE IF EXISTS pagos;")
+
+            conexion.commit()
+            print("Tabla pagos eliminada correctamente.")
+
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+            print("Error eliminando pagos:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
 
     @staticmethod
     def eliminar_tabla_abonos():
@@ -228,7 +286,7 @@ class ClienteController:
                 conexion.close()
 
     # ==========================================
-    # INSERTAR CLIENTE
+    # CLIENTES
     # ==========================================
 
     @staticmethod
@@ -241,15 +299,9 @@ class ClienteController:
             cursor = conexion.cursor()
 
             cursor.execute("""
-                INSERT INTO clientes (
-                    nit,
-                    nombre_cliente
-                )
+                INSERT INTO clientes (nit, nombre_cliente)
                 VALUES (%s, %s);
-            """, (
-                cliente.nit,
-                cliente.nombre_cliente
-            ))
+            """, (cliente.nit, cliente.nombre_cliente))
 
             conexion.commit()
             print("Cliente insertado correctamente.")
@@ -265,10 +317,6 @@ class ClienteController:
                 cursor.close()
             if conexion:
                 conexion.close()
-
-    # ==========================================
-    # BUSCAR CLIENTE
-    # ==========================================
 
     @staticmethod
     def buscar_cliente(nit):
@@ -297,10 +345,6 @@ class ClienteController:
             if conexion:
                 conexion.close()
 
-    # ==========================================
-    # ELIMINAR CLIENTE
-    # ==========================================
-
     @staticmethod
     def eliminar_cliente(nit):
         conexion = None
@@ -315,8 +359,16 @@ class ClienteController:
                 WHERE nit = %s;
             """, (nit,))
 
+            eliminado = cursor.rowcount > 0
+
             conexion.commit()
-            print("Cliente eliminado correctamente.")
+
+            if eliminado:
+                print("Cliente eliminado correctamente.")
+            else:
+                print("No existe un cliente con ese NIT.")
+
+            return eliminado
 
         except Exception as error:
             if conexion:
@@ -331,7 +383,7 @@ class ClienteController:
                 conexion.close()
 
     # ==========================================
-    # INSERTAR FACTURA
+    # FACTURAS
     # ==========================================
 
     @staticmethod
@@ -352,7 +404,37 @@ class ClienteController:
                 Decimal("0.01")
             )
 
-            total = subtotal + iva
+            total = (subtotal + iva).quantize(
+                Decimal("0.01")
+            )
+
+            print("\n========== DATOS DE LA FACTURA ==========")
+            print("NIT:", factura.cliente.nit)
+            print("Servicios:", factura.numero_servicios)
+            print("Precio sensor:", factura.precio_sensor)
+            print("Subtotal:", subtotal)
+            print("IVA:", iva)
+            print("Total:", total)
+            print("=========================================\n")
+
+            valores = {
+                "Precio sensor": Decimal(str(factura.precio_sensor)),
+                "Subtotal": subtotal,
+                "IVA": iva,
+                "Total": total
+            }
+
+            for nombre, valor in valores.items():
+                if not valor.is_finite():
+                    raise ValueError(
+                        f"El valor de {nombre} no es válido."
+                    )
+
+                if abs(valor) >= Decimal("10000000000"):
+                    raise ValueError(
+                        f"El valor de {nombre} supera el límite "
+                        "de NUMERIC(12,2)."
+                    )
 
             cursor.execute("""
                 INSERT INTO facturas (
@@ -377,12 +459,19 @@ class ClienteController:
             conexion.commit()
 
             print("Factura insertada correctamente.")
+            print("Número de factura:", numero_factura)
+
             return numero_factura
 
         except Exception as error:
             if conexion:
                 conexion.rollback()
-            print("Error insertando factura:", error)
+
+            print("\n========== ERROR AL INSERTAR FACTURA ==========")
+            print("Tipo de error:", type(error).__name__)
+            print("Descripción:", error)
+            print("================================================\n")
+
             raise
 
         finally:
@@ -391,12 +480,8 @@ class ClienteController:
             if conexion:
                 conexion.close()
 
-    # ==========================================
-    # BUSCAR FACTURA POR NUMERO
-    # ==========================================
-
     @staticmethod
-    def buscar_factura(numero_factura):
+    def buscar_factura_por_numero(numero_factura):
         conexion = None
         cursor = None
 
@@ -428,10 +513,6 @@ class ClienteController:
                 cursor.close()
             if conexion:
                 conexion.close()
-
-    # ==========================================
-    # LISTAR FACTURAS DE UN CLIENTE
-    # ==========================================
 
     @staticmethod
     def listar_facturas_cliente(nit):
@@ -469,7 +550,87 @@ class ClienteController:
                 conexion.close()
 
     # ==========================================
-    # SUMAR FACTURAS DE UN CLIENTE
+    # FACTURAS PENDIENTES DE UN CLIENTE
+    # ==========================================
+
+    @staticmethod
+    def listar_facturas_pendientes(nit):
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                SELECT
+                    numero_factura,
+                    nit,
+                    numero_servicios,
+                    precio_sensor,
+                    iva,
+                    valor_total,
+                    fecha
+                FROM facturas
+                WHERE nit = %s
+                AND valor_total > 0
+                ORDER BY fecha DESC;
+            """, (nit,))
+
+            return cursor.fetchall()
+
+        except Exception as error:
+            print("Error consultando facturas pendientes:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    # ==========================================
+    # FACTURAS PAGADAS DE UN CLIENTE
+    # ==========================================
+
+    @staticmethod
+    def listar_facturas_pagadas(nit):
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                SELECT
+                    numero_factura,
+                    nit,
+                    numero_servicios,
+                    precio_sensor,
+                    iva,
+                    valor_total,
+                    fecha
+                FROM facturas
+                WHERE nit = %s
+                AND valor_total = 0
+                ORDER BY fecha DESC;
+            """, (nit,))
+
+            return cursor.fetchall()
+
+        except Exception as error:
+            print("Error consultando facturas pagadas:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    # ==========================================
+    # SUMAR SALDO PENDIENTE DE UN CLIENTE
     # ==========================================
 
     @staticmethod
@@ -500,7 +661,7 @@ class ClienteController:
                 conexion.close()
 
     # ==========================================
-    # REGISTRAR ABONO
+    # REGISTRAR ABONOS
     # ==========================================
 
     @staticmethod
@@ -509,7 +670,9 @@ class ClienteController:
         cursor = None
 
         try:
-            valor_abono = Decimal(str(valor_abono))
+            valor_abono = Decimal(str(valor_abono)).quantize(
+                Decimal("0.01")
+            )
 
             if not valor_abono.is_finite() or valor_abono <= 0:
                 raise ValueError(
@@ -519,7 +682,6 @@ class ClienteController:
             conexion = ClienteController.obtener_conexion()
             cursor = conexion.cursor()
 
-            # Consultar y bloquear la factura.
             cursor.execute("""
                 SELECT valor_total
                 FROM facturas
@@ -537,14 +699,18 @@ class ClienteController:
 
             valor_original = Decimal(str(factura[0]))
 
+            if valor_original <= 0:
+                raise ValueError("Esta factura ya está pagada.")
+
             if valor_abono > valor_original:
                 raise ValueError(
-                    "El abono no puede superar el valor pendiente de la factura."
+                    "El abono no puede superar el valor pendiente."
                 )
 
-            valor_con_abono = valor_original - valor_abono
+            valor_con_abono = (
+                valor_original - valor_abono
+            ).quantize(Decimal("0.01"))
 
-            # Guardar el historial del abono.
             cursor.execute("""
                 INSERT INTO abonos (
                     numero_factura,
@@ -562,7 +728,6 @@ class ClienteController:
                 valor_con_abono
             ))
 
-            # Actualizar el valor pendiente de la factura.
             cursor.execute("""
                 UPDATE facturas
                 SET valor_total = %s
@@ -577,6 +742,12 @@ class ClienteController:
             conexion.commit()
 
             print("Abono registrado correctamente.")
+
+            if valor_con_abono == 0:
+                print("La factura quedó completamente PAGADA.")
+            else:
+                print("Saldo pendiente:", valor_con_abono)
+
             return valor_con_abono
 
         except Exception as error:
@@ -592,7 +763,7 @@ class ClienteController:
                 conexion.close()
 
     # ==========================================
-    # CONSULTAR HISTORIAL DE ABONOS
+    # HISTORIAL DE ABONOS
     # ==========================================
 
     @staticmethod
@@ -621,6 +792,136 @@ class ClienteController:
 
         except Exception as error:
             print("Error consultando abonos:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    # ==========================================
+    # REGISTRAR PAGO TOTAL
+    # ==========================================
+
+    @staticmethod
+    def registrar_pago_total(nit, numero_factura):
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                SELECT valor_total
+                FROM facturas
+                WHERE numero_factura = %s
+                AND nit = %s
+                FOR UPDATE;
+            """, (numero_factura, nit))
+
+            factura = cursor.fetchone()
+
+            if factura is None:
+                raise ValueError(
+                    "No existe una factura con ese número para el NIT indicado."
+                )
+
+            valor_original = Decimal(str(factura[0])).quantize(
+                Decimal("0.01")
+            )
+
+            if valor_original <= 0:
+                raise ValueError("Esta factura ya está pagada.")
+
+            valor_pago = valor_original
+            valor_con_pago = Decimal("0.00")
+
+            cursor.execute("""
+                INSERT INTO pagos (
+                    numero_factura,
+                    nit,
+                    valor_original,
+                    valor_pago,
+                    valor_con_pago
+                )
+                VALUES (%s, %s, %s, %s, %s);
+            """, (
+                numero_factura,
+                nit,
+                valor_original,
+                valor_pago,
+                valor_con_pago
+            ))
+
+            cursor.execute("""
+                UPDATE facturas
+                SET valor_total = %s
+                WHERE numero_factura = %s
+                AND nit = %s;
+            """, (
+                valor_con_pago,
+                numero_factura,
+                nit
+            ))
+
+            conexion.commit()
+
+            print("====================================")
+            print("PAGO TOTAL REGISTRADO CORRECTAMENTE")
+            print("NIT:", nit)
+            print("Factura:", numero_factura)
+            print("Valor pagado:", valor_pago)
+            print("Saldo pendiente:", valor_con_pago)
+            print("Estado: PAGADA")
+            print("====================================")
+
+            return valor_pago
+
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+
+            print("Error registrando pago:", error)
+            raise
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    # ==========================================
+    # HISTORIAL DE PAGOS
+    # ==========================================
+
+    @staticmethod
+    def listar_pagos(numero_factura):
+        conexion = None
+        cursor = None
+
+        try:
+            conexion = ClienteController.obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                SELECT
+                    numero_factura,
+                    nit,
+                    valor_original,
+                    valor_pago,
+                    valor_con_pago,
+                    fecha
+                FROM pagos
+                WHERE numero_factura = %s
+                ORDER BY fecha DESC;
+            """, (numero_factura,))
+
+            return cursor.fetchall()
+
+        except Exception as error:
+            print("Error consultando pagos:", error)
             raise
 
         finally:
