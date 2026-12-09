@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buscar Facturas | Facturación</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- =====================================
+         BARRA LATERAL
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Facturación</h2>
+            <span>Sistema de gestión de sensores</span>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+
+            <a href="/">
+                Registrar cliente
+            </a>
+
+            <a href="/formulario_buscar_cliente">
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura">
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas" class="active">
+                Buscar facturas
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            Sistema de Facturación<br>
+            Versión 1.0
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <p>Panel de administración / Consultas</p>
+
+            <div class="user">A</div>
+
+        </header>
+
+
+        <div class="container">
+
+
+            <!-- ENCABEZADO -->
+
+            <div class="header">
+
+                <h1>Consulta de facturas</h1>
+
+                <p>
+                    Consulta las facturas y los valores facturados
+                    a tus clientes.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 1. BUSCAR FACTURAS POR NIT
+            ====================================== -->
+
+            <section class="card">
+
+                <h2>Buscar facturas por NIT</h2>
+
+                <p class="card-description">
+                    Introduce el NIT del cliente para consultar
+                    todas sus facturas registradas.
+                </p>
+
+                <form action="/buscar_facturas" method="GET">
+
+                    <div class="form-group">
+
+                        <label for="nit_busqueda">
+                            NIT del cliente
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nit_busqueda"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            value="{{ request.args.get('nit', '') if tipo_consulta is not defined or tipo_consulta == 'nit' else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit">
+                        Buscar facturas
+                    </button>
+
+                </form>
+
+
+                <!-- RESULTADO DEL CLIENTE -->
+
+                {% if tipo_consulta is defined and tipo_consulta == "nit" %}
+
+                    {% if cliente is defined and cliente %}
+
+                    <div class="resultado">
+
+                        <h2>Información del cliente</h2>
+
+                        <p>
+                            <strong>NIT:</strong>
+                            {{ cliente.nit }}
+                        </p>
+
+                        <p>
+                            <strong>Nombre:</strong>
+                            {{ cliente.nombre_cliente }}
+                        </p>
+
+                    </div>
+
+
+                        <!-- FACTURAS DEL CLIENTE -->
+
+                        {% if facturas %}
+
+                        <div class="resultado">
+
+                            <h2>Facturas registradas</h2>
+
+                            {% for factura in facturas %}
+
+                            <hr>
+
+                            <p>
+                                <strong>Número de factura:</strong>
+                                {{ factura.numero_factura }}
+                            </p>
+
+                            <p>
+                                <strong>NIT:</strong>
+                                {{ factura.cliente.nit }}
+                            </p>
+
+                            <p>
+                                <strong>Nombre del cliente:</strong>
+                                {{ factura.cliente.nombre_cliente }}
+                            </p>
+
+                            <p>
+                                <strong>Número de servicios:</strong>
+                                {{ factura.numero_servicios }}
+                            </p>
+
+                            <p>
+                                <strong>Precio por sensor:</strong>
+                                ${{ "{:,.2f}".format(factura.precio_sensor|float) }}
+                            </p>
+
+                            <p>
+                                <strong>IVA:</strong>
+                                ${{ "{:,.2f}".format(factura.iva|float) }}
+                            </p>
+
+                            <p>
+                                <strong>Valor total:</strong>
+                                ${{ "{:,.2f}".format(factura.valor_total|float) }}
+                            </p>
+
+                            <p>
+                                <strong>Fecha:</strong>
+                                {{ factura.fecha }}
+                            </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="resultado">
+                            Este cliente no tiene facturas registradas.
+                        </div>
+
+                        {% endif %}
+
+                    {% elif cliente is defined %}
+
+                    <div class="error">
+                        No existe un cliente registrado con ese NIT.
+                    </div>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =====================================
+                 2. BUSCAR FACTURA POR NÚMERO
+            ====================================== -->
+
+            <section class="card" style="margin-top: 30px;">
+
+                <h2>Buscar factura por número</h2>
+
+                <p class="card-description">
+                    Introduce el número de factura que deseas consultar.
+                </p>
+
+                <form action="/buscar_factura_numero" method="GET">
+
+                    <div class="form-group">
+
+                        <label for="numero_factura">
+                            Número de factura
+                        </label>
+
+                        <input
+                            type="number"
+                            id="numero_factura"
+                            name="numero_factura"
+                            min="1"
+                            placeholder="Ingrese el número de factura"
+                            value="{{ request.args.get('numero_factura', '') if tipo_consulta is defined and tipo_consulta == 'numero' else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit">
+                        Buscar factura
+                    </button>
+
+                </form>
+
+
+                <!-- RESULTADO DE LA BÚSQUEDA -->
+
+                {% if tipo_consulta is defined and tipo_consulta == "numero" %}
+
+                    {% if factura_encontrada is defined and factura_encontrada %}
+
+                    <div class="resultado">
+
+                        <h2>Factura encontrada</h2>
+
+                        <hr>
+
+                        <p>
+                            <strong>Número de factura:</strong>
+                            {{ factura_encontrada.numero_factura }}
+                        </p>
+
+                        <p>
+                            <strong>NIT:</strong>
+                            {{ factura_encontrada.cliente.nit }}
+                        </p>
+
+                        <p>
+                            <strong>Nombre del cliente:</strong>
+                            {{ factura_encontrada.cliente.nombre_cliente }}
+                        </p>
+
+                        <p>
+                            <strong>Número de servicios:</strong>
+                            {{ factura_encontrada.numero_servicios }}
+                        </p>
+
+                        <p>
+                            <strong>Precio por sensor:</strong>
+                            ${{ "{:,.2f}".format(factura_encontrada.precio_sensor|float) }}
+                        </p>
+
+                        <p>
+                            <strong>IVA:</strong>
+                            ${{ "{:,.2f}".format(factura_encontrada.iva|float) }}
+                        </p>
+
+                        <p>
+                            <strong>Valor total:</strong>
+                            ${{ "{:,.2f}".format(factura_encontrada.valor_total|float) }}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ factura_encontrada.fecha }}
+                        </p>
+
+                    </div>
+
+                    {% elif mensaje is defined and mensaje %}
+
+                    <div class="error">
+                        {{ mensaje }}
+                    </div>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- =====================================
+                 3. TOTAL FACTURADO POR CLIENTE
+            ====================================== -->
+
+            <section class="card" style="margin-top: 30px;">
+
+                <h2>Total por pagar</h2>
+
+                <p class="card-description">
+                    Calcula la suma de todas las facturas
+                    registradas a nombre de un cliente.
+                </p>
+
+                <form action="/sumar_facturas_cliente" method="GET">
+
+                    <div class="form-group">
+
+                        <label for="nit_total">
+                            NIT del cliente
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nit_total"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            value="{{ request.args.get('nit', '') if tipo_consulta is defined and tipo_consulta == 'total' else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit">
+                        Calcular total a pagar
+                    </button>
+
+                </form>
+
+
+                <!-- RESULTADO DEL TOTAL FACTURADO -->
+
+                {% if tipo_consulta is defined and tipo_consulta == "total" %}
+
+                    {% if cliente_total is defined and cliente_total %}
+
+                    <div class="resultado">
+
+                        <h2>Resumen de facturación</h2>
+
+                        <p>
+                            <strong>NIT:</strong>
+                            {{ cliente_total.nit }}
+                        </p>
+
+                        <p>
+                            <strong>Nombre del cliente:</strong>
+                            {{ cliente_total.nombre_cliente }}
+                        </p>
+
+                        <hr>
+
+                        <h2>
+                            Total facturado:
+                            ${{ "{:,.2f}".format(total_facturado|float) }}
+                        </h2>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% if mensaje is defined and mensaje %}
+
+                    <div class="error">
+                        {{ mensaje }}
+                    </div>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- =====================================
+             PIE DE PÁGINA
+        ====================================== -->
+
+        <footer class="footer">
+
+            Sistema de Facturación de Sensores · 2026
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

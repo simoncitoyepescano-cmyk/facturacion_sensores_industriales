@@ -9,14 +9,16 @@ import sys
 sys.path.append("src")
 
 # IMportamos el modulo donde esta creado nuestro Blueprint
-from view.web import vista_clientes 
+from view.web import estructura_app_web
 
 # Flask constructor: crea una variable que nos servirá para comunicarle a Flask
 # la configuración que queremos para nuestra aplicación
 app = Flask(__name__)     
 
 # Registramos los Blueprints que creamos 
-app.register_blueprint( vista_clientes.blueprint )
+app.register_blueprint(estructura_app_web.blueprint )
+
+print(app.url_map)
 
 # Esta linea permite que nuestra aplicación se ejecute individualmente
 if __name__=='__main__':

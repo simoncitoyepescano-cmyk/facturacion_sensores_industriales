@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Factura | Facturación</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>Facturación</h2>
+            <span>Sistema de gestión de sensores</span>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+            <a href="/">Registrar cliente</a>
+
+            <a href="/formulario_buscar_cliente">
+                Buscar cliente
+            </a>
+
+            <a href="/formulario_factura" class="active">
+                Registrar factura
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Sistema de Facturación<br>
+            Versión 1.0
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="topbar">
+            <p>Panel de administración / Facturación</p>
+            <div class="user">A</div>
+        </header>
+
+
+        <div class="container">
+
+            <!-- ENCABEZADO -->
+            <div class="header">
+
+                <h1>Registro de facturas</h1>
+
+                <p>
+                    Registra los servicios de sensores asociados a un cliente.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULARIO DE FACTURA -->
+            <section class="card">
+
+                <h2>Información de la factura</h2>
+
+                <p class="card-description">
+                    Completa los siguientes campos para registrar una nueva factura.
+                </p>
+
+                <form action="/guardar_factura" method="POST">
+
+                    <div class="form-grid">
+
+                        <!-- NIT -->
+                        <div class="form-group">
+
+                            <label>NIT del cliente</label>
+
+                            <input
+                                type="text"
+                                name="nit"
+                                placeholder="Ingrese el NIT del cliente"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- NÚMERO DE SERVICIOS -->
+                        <div class="form-group">
+
+                            <label>Número de servicios</label>
+
+                            <input
+                                type="number"
+                                name="numero_servicios"
+                                placeholder="Ej. 212"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PRECIO POR SENSOR -->
+                        <div class="form-group">
+
+                            <label>Precio por sensor</label>
+
+                            <input
+                                type="number"
+                                name="precio_sensor"
+                                placeholder="Ej. 1000"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit">
+                        Registrar factura
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            Sistema de Facturación de Sensores · 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

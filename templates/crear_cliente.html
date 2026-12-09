@@ -1,23 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Registrar Cliente | Facturación</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
-
 <body>
-
 <div class="layout">
 
     <!-- BARRA LATERAL -->
     <aside class="sidebar">
-
         <div class="brand">
             <h2>Facturación</h2>
             <span>Sistema de gestión de sensores</span>
@@ -26,73 +19,48 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-
-            <a href="/" class="active">
-                Registrar cliente
-            </a>
-
-            <a href="/formulario_buscar_cliente">
-                Buscar cliente
-            </a>
-
+            <a href="/" class="active">Registrar cliente</a>
+            <a href="/formulario_buscar_cliente">Buscar cliente</a>
+            <a href="/formulario_factura">Registrar factura</a>
+            <a href="/formulario_buscar_facturas">Buscar facturas</a>
         </nav>
 
         <div class="sidebar-bottom">
             Sistema de Facturación<br>
             Versión 1.0
         </div>
-
     </aside>
-
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="main">
 
         <header class="topbar">
-
             <p>Panel de administración / Registro</p>
-
             <div class="user">A</div>
-
         </header>
-
 
         <div class="container">
 
             <!-- ENCABEZADO -->
             <div class="header">
-
                 <h1>Registro de clientes</h1>
-
-                <p>
-                    Administra la información de tus clientes
-                    y sus servicios de sensores.
-                </p>
-
+                <p>Administra la información de tus clientes y sus servicios de sensores.</p>
             </div>
-
 
             <!-- TARJETAS INFORMATIVAS -->
             <div class="info-grid">
 
                 <div class="info-card">
-
                     <p>Módulo actual</p>
-
                     <h3>Registro de clientes</h3>
-
                 </div>
 
                 <div class="info-card">
-
                     <p>Impuesto aplicado</p>
-
                     <h3>IVA del 19%</h3>
-
                 </div>
 
             </div>
-
 
             <!-- REGISTRO DE CLIENTES -->
             <section class="card">
@@ -100,119 +68,80 @@
                 <h2>Información del cliente</h2>
 
                 <p class="card-description">
-                    Completa los siguientes campos para registrar
-                    un nuevo cliente.
+                    Completa los siguientes campos para registrar un nuevo cliente.
                 </p>
-
 
                 <form action="/guardar_cliente" method="POST">
 
                     <div class="form-grid">
 
                         <div class="form-group">
-
                             <label>NIT del cliente</label>
-
-                            <input
-                                type="text"
-                                name="nit"
-                                placeholder="Ej. 900123456"
-                                required
-                            >
-
+                            <input type="text" name="nit" required>
                         </div>
 
-
                         <div class="form-group">
-
                             <label>Nombre del cliente</label>
-
-                            <input
-                                type="text"
-                                name="nombre_cliente"
-                                placeholder="Nombre o razón social"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>Número de servicios</label>
-
-                            <input
-                                type="number"
-                                name="numero_servicios"
-                                min="1"
-                                placeholder="Cantidad de servicios"
-                                required
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>Precio de cada sensor</label>
-
-                            <input
-                                type="number"
-                                name="precio_sensor"
-                                min="0.01"
-                                step="0.01"
-                                placeholder="Valor unitario"
-                                required
-                            >
-
+                            <input type="text" name="nombre_cliente" required>
                         </div>
 
                     </div>
 
-
-                    <button type="submit">
-                        Guardar cliente
-                    </button>
+                    <button type="submit">Guardar cliente</button>
 
                 </form>
 
             </section>
 
-
-            <!-- ADMINISTRACIÓN DE LA TABLA -->
+            <!-- ADMINISTRACIÓN DE LAS TABLAS -->
             <section class="card" style="margin-top: 30px;">
 
-                <h2>Administración de clientes</h2>
+                <h2>Administración de tablas</h2>
 
                 <p class="card-description">
-                    Gestiona la tabla y los registros almacenados
-                    en la base de datos.
+                    Gestiona las tablas de clientes y facturas almacenadas en PostgreSQL.
                 </p>
 
-
-                <!-- CREAR TABLA -->
+                <!-- CREAR TABLAS -->
                 <div class="form-group">
 
-                    <label>Crear tabla</label>
+                    <label>Crear tablas</label>
 
                     <p class="card-description">
-                        Crea la tabla de clientes en PostgreSQL
-                        cuando todavía no exista.
+                        Crea las tablas de clientes y facturas cuando todavía no existan.
                     </p>
 
                     <form action="/crear_tablas" method="POST">
-
                         <button type="submit">
-                            Crear tabla de clientes
+                            Crear tablas de clientes y facturas
+                        </button>
+                    </form>
+
+                </div>
+
+                <hr style="margin: 28px 0; border: 1px solid #e8edf5;">
+
+                <!-- ELIMINAR TABLAS -->
+                <div class="form-group">
+
+                    <label>Eliminar tablas</label>
+
+                    <p class="card-description">
+                        Elimina las tablas completas de clientes y facturas de la base de datos.
+                    </p>
+
+                    <form action="/eliminar_tablas" method="POST"
+                        onsubmit="return confirm('¿Estás seguro? Se eliminarán todas las facturas y los clientes registrados. Esta acción no se puede deshacer.');">
+
+                        <button type="submit" style="background: #dc2626;">
+                            Eliminar tablas
                         </button>
 
                     </form>
 
                 </div>
 
-
                 <hr style="margin: 28px 0; border: 1px solid #e8edf5;">
-
 
                 <!-- ELIMINAR CLIENTE -->
                 <div class="form-group">
@@ -223,29 +152,19 @@
                         Introduce el NIT del cliente que deseas eliminar.
                     </p>
 
-                    <form
-                        action="/eliminar_cliente"
-                        method="POST"
-                        onsubmit="return confirm('¿Estás seguro de que deseas eliminar este cliente? Esta acción no se puede deshacer.');"
-                    >
+                    <form action="/eliminar_cliente" method="POST"
+                        onsubmit="return confirm('¿Estás seguro de que deseas eliminar este cliente? Esta acción no se puede deshacer.');">
 
                         <div class="form-group">
 
                             <label>NIT del cliente</label>
 
-                            <input
-                                type="text"
-                                name="nit"
-                                placeholder="Ingrese el NIT del cliente"
-                                required
-                            >
+                            <input type="text" name="nit"
+                                placeholder="Ingrese el NIT del cliente" required>
 
                         </div>
 
-                        <button
-                            type="submit"
-                            style="background: #dc2626;"
-                        >
+                        <button type="submit" style="background: #dc2626;">
                             Eliminar cliente
                         </button>
 
@@ -255,32 +174,24 @@
 
             </section>
 
-
             <!-- MENSAJES DEL SISTEMA -->
             {% if mensaje %}
 
                 <div class="resultado" style="margin-top: 25px;">
-
                     <p>{{ mensaje }}</p>
-
                 </div>
 
             {% endif %}
 
-
         </div>
-
 
         <!-- PIE DE PÁGINA -->
         <footer class="footer">
-
             Sistema de Facturación de Sensores · 2026
-
         </footer>
 
     </main>
 
 </div>
-
 </body>
 </html>

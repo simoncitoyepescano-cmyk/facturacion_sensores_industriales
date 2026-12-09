@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Buscar Cliente | Facturación</title>
 
     <link rel="stylesheet"
@@ -13,6 +16,7 @@
 
 <div class="layout">
 
+    <!-- BARRA LATERAL -->
     <aside class="sidebar">
 
         <div class="brand">
@@ -23,10 +27,23 @@
         <p class="menu-title">MENÚ PRINCIPAL</p>
 
         <nav class="menu">
-            <a href="/">Registrar cliente</a>
+
+            <a href="/">
+                Registrar cliente
+            </a>
+
             <a href="/formulario_buscar_cliente" class="active">
                 Buscar cliente
             </a>
+
+            <a href="/formulario_factura">
+                Registrar factura
+            </a>
+
+            <a href="/formulario_buscar_facturas">
+                Buscar facturas
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -36,20 +53,34 @@
 
     </aside>
 
+
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="main">
 
         <header class="topbar">
+
             <p>Panel de administración / Consultas</p>
+
             <div class="user">A</div>
+
         </header>
+
 
         <div class="container">
 
+            <!-- ENCABEZADO -->
             <div class="header">
+
                 <h1>Consulta de clientes</h1>
-                <p>Consulta la información de tus clientes utilizando su NIT.</p>
+
+                <p>
+                    Consulta la información de tus clientes utilizando su NIT.
+                </p>
+
             </div>
 
+
+            <!-- FORMULARIO DE BÚSQUEDA -->
             <section class="card">
 
                 <h2>Buscar cliente</h2>
@@ -61,13 +92,18 @@
                 <form action="/buscar_cliente" method="GET">
 
                     <div class="form-group">
-                        <label>NIT del cliente</label>
 
-                        <input type="text"
-                               name="nit"
-                               placeholder="Ingrese el NIT del cliente"
-                               value="{{ request.args.get('nit', '') }}"
-                               required>
+                        <label for="nit">NIT del cliente</label>
+
+                        <input
+                            type="text"
+                            id="nit"
+                            name="nit"
+                            placeholder="Ingrese el NIT del cliente"
+                            value="{{ request.args.get('nit', '') }}"
+                            required
+                        >
+
                     </div>
 
                     <button type="submit">
@@ -76,32 +112,46 @@
 
                 </form>
 
-                {% if cliente %}
+
+                <!-- RESULTADO DE LA BÚSQUEDA -->
+                {% if cliente is defined and cliente %}
 
                 <div class="resultado">
 
                     <h2>Información del cliente</h2>
 
-                    <p><strong>NIT:</strong> {{ cliente[0] }}</p>
+                    <p>
+                        <strong>NIT:</strong>
+                        {{ cliente.nit }}
+                    </p>
 
-                    <p><strong>Nombre:</strong> {{ cliente[1] }}</p>
-
-                    <p><strong>Número de servicios:</strong> {{ cliente[2] }}</p>
-
-                    <p><strong>Precio por sensor:</strong> ${{ cliente[3] }}</p>
-
-                    <p><strong>IVA:</strong> ${{ cliente[4] }}</p>
-
-                    <p><strong>Valor total:</strong> ${{ cliente[5] }}</p>
-
-                    <p><strong>Fecha:</strong> {{ cliente[6] }}</p>
+                    <p>
+                        <strong>Nombre:</strong>
+                        {{ cliente.nombre_cliente }}
+                    </p>
 
                 </div>
 
-                {% elif request.args.get('nit') %}
+
+                <!-- CLIENTE NO ENCONTRADO -->
+                {% elif cliente is defined and not cliente %}
 
                 <div class="error">
+
                     No se encontró ningún cliente con ese NIT.
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- MENSAJES DEL SISTEMA -->
+                {% if mensaje is defined and mensaje %}
+
+                <div class="error">
+
+                    {{ mensaje }}
+
                 </div>
 
                 {% endif %}
@@ -110,8 +160,12 @@
 
         </div>
 
+
+        <!-- PIE DE PÁGINA -->
         <footer class="footer">
+
             Sistema de Facturación de Sensores · 2026
+
         </footer>
 
     </main>
