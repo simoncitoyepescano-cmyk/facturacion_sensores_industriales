@@ -1,9 +1,9 @@
 # Recuerde poner aqui los datos de conexion y guardar como SecretConfig.py
 
-database = 'clientes_facturas'
-user = 'clientes_facturas_user'
-password = 'hE4ArfMiEHMNd6OrdAipj2Xmy1BZObya'
-host = 'dpg-dc717dd9fdbs738h9hgg-a.oregon-postgres.render.com'
+database = 'ARSA TECHNOLOGY'
+user = 'neondb_owner'
+password = 'npg_umPjkfEN0z7J'
+host = 'ep-lucky-dust-b6be2lzb-pooler.c-2.sa-east-1.aws.neon.tech'
 port = 5432
 
 # todo en minuscula 

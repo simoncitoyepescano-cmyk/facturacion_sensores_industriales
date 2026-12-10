@@ -8,7 +8,6 @@ from flask import Blueprint, render_template, request
 from src.model import logica_sensores
 from src.controller.cliente_controller import ClienteController
 
-
 # ==========================================
 # CONFIGURACIÓN DEL BLUEPRINT
 # ==========================================
@@ -18,7 +17,6 @@ blueprint = Blueprint(
     __name__,
     template_folder="templates"
 )
-
 
 # ==========================================
 # FUNCIÓN GENERAL PARA LOS MENSAJES
@@ -409,7 +407,6 @@ def buscar_factura_numero():
             mensaje=f"Error al buscar la factura: {error}"
         )
 
-
 # ==========================================
 # SUMAR FACTURAS DE UN CLIENTE
 # ==========================================
@@ -451,7 +448,6 @@ def sumar_facturas_cliente():
             tipo_consulta="total",
             mensaje=f"Error al calcular el total: {error}"
         )
-
 
 # ==========================================
 # REGISTRAR ABONOS
